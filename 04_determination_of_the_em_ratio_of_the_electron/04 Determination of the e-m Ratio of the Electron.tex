@@ -1,0 +1,220 @@
+\documentclass[a4paper,10pt]{report}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.5cm]{geometry} % Reduced margins for less whitespace
+\usepackage{multicol}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{pgfplots}
+\usepackage{palatino}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{listings}
+\usepackage{tikz}
+
+\pgfplotsset{compat=1.18}
+
+\lstset{frame=, basicstyle={\footnotesize\ttfamily}}
+
+\begin{document}
+
+\raggedbottom
+\setstretch{1.05}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Determination of the $e/m$ Ratio of the Electron\par}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{22pt}
+
+% Compact Title Section
+\begin{center}
+{\Large \bfseries Determination of the $e/m$ Ratio of the Electron\par}
+\vspace{3pt}
+{\normalsize Muhammed Emin Duran | 0412220007\par}
+\vspace{4pt}
+\rule{\textwidth}{1pt}
+\end{center}
+
+\vspace{2pt}
+
+\setlength{\columnsep}{20pt}
+\setlength{\columnseprule}{0.5pt}
+
+\begin{multicols}{2}
+
+\section*{Introduction}
+The purpose of this experiment is to determine the charge-to-mass ratio ($e/m$) of the
+electron by studying the motion of cathode rays accelerated under different electric
+potentials in a uniform magnetic field.
+
+\section*{Theory and Methods}
+If an electron with charge magnitude $e$ moves with velocity $v$ in a vacuum perpendicular
+to a magnetic field $\mathbf{B}$, the magnetic force is given by:
+\begin{equation}
+    \vec{F}_B = e \vec{v} \times \vec{B}
+\end{equation}
+
+In the experiment, electrons released by heating the cathode are accelerated under a voltage
+$V$ and sent between \textit{Helmholtz} coils. Since there is no magnetic field as long as no
+current flows through the coils, the electron beams continue to move in a straight line.
+The electrical energy of the electrons accelerated by the accelerating voltage
+$V$ is converted into kinetic energy, which is given by the following equation:
+\begin{equation}
+    \frac{1}{2} m v^2 = e V
+\end{equation}
+This gives the velocity of the electrons as:
+\begin{equation}
+    v = \sqrt{\frac{2 e V}{m}}
+\end{equation}
+A magnetic field is generated between the coils by passing a current through \textit{Helmholtz}
+coils. As the current increases, a uniform magnetic field \textbf{B} is generated in the region
+between the coils. The strength of the magnetic field is set so that it is much stronger than
+the force of gravity acting on the electrons. The magnetic force exerted on the electron by magnetic
+field is perpendicular to the electron's velocity and causes the electron to move in a circular path.
+This magnetic force provides the centripetal force necessary for the circular motion of the electron, which is given by:
+\begin{equation}
+    m\frac{v^2}{r} = e v B
+\end{equation}
+If $v$ is replaced by the expression in Equation (3), the charge-to-mass ratio of the electron can be expressed as:
+\begin{equation}
+    \frac{e}{m} = \frac{2 V}{B^2 r^2}
+\end{equation}
+As can be seen from Equation (5), the charge-to-mass ratio of the electron can be determined by measuring the accelerating voltage
+$V$, the magnetic field strength $B$, and the radius of curvature $r$ of the electron's 
+path.
+
+\textbf{Determination of $r$}
+The radius of the circular orbit of the electron beam on the fluorescent screen can be
+calculated from the figure below.
+
+\begin{center}
+    \centering
+    \includegraphics[width=0.8\linewidth]{figures/diagrams/electron_trajectory_geometry.png}
+    \captionof{figure}{Geometry of the electron trajectory.}
+    \label{fig:geometry}
+\end{center}
+
+\begin{align}
+    r^2 &= x^2 + (r - y)^2 \\
+    r &= (x^2 + y^2) / 2y
+\end{align}
+
+\textbf{Determination of $B$}
+For Helmholtz coils, the full distance $s$ between the coils equals the coil radius $R$.
+The distance from the midpoint to either coil is therefore $s/2$.
+The field at the midpoint due to one coil is:
+\begin{equation}
+    B_1 = \frac{\mu_0 N I R^2}{2(R^2+a^2)^{3/2}},
+\end{equation}
+where $a=s/2$ is the distance from the midpoint to one coil.
+The two coils have the same field at the midpoint, so their fields add:
+\begin{equation}
+    B = 2B_1 = \frac{\mu_0 N I R^2}{(R^2+a^2)^{3/2}}.
+\end{equation}
+For Helmholtz coils, $s=R$, so $a=R/2$. Therefore:
+\begin{equation}
+    R^2 + \frac{R^2}{4} = \frac{5R^2}{4},
+\end{equation}
+so:
+\begin{equation}
+    \begin{aligned}
+        B &= \frac{\mu_0 N I R^2}{(5R^2/4)^{3/2}} \\
+          &= \frac{\mu_0 N I R^2}{(5/4)^{3/2}R^3} \\
+          &= \left(\frac{4}{5}\right)^{3/2}\frac{\mu_0 N}{R}I.
+    \end{aligned}
+\end{equation}
+The relevant quantities for this experiment are:
+\begin{equation*}
+\begin{aligned}
+    \mu_0 &= 4\pi \times 10^{-7}\ \mathrm{T\,m/A}, &
+    N &= 320, \\
+    R &= 0.068\ \mathrm{m}, &
+    s &= 0.068\ \mathrm{m}.
+\end{aligned}
+\end{equation*}
+
+Substituting $s=R$, $R=0.068\ \mathrm{m}$, and $N=320$ into the midpoint field formula gives:
+\begin{equation}
+    B = 4.2314 \times 10^{-3} I\ \mathrm{T}.
+\end{equation}
+
+\textbf{Experimental procedure}
+\begin{enumerate}
+    \item Place the cathode-ray tube at the center of the Helmholtz coils.
+    \item Set the distance between the coils equal to their radius.
+    \item Align the tube so that the electron beam is in the plane of the coils.
+    \item Turn on the tube heater and wait until the beam is clearly visible.
+    \item Apply the accelerating voltage and set the coil current to zero.
+    \item Check that the beam travels in a straight line when the coil current is zero.
+    \item Increase the coil current slowly to bend the beam into a circular path.
+    \item Adjust the current until the circular beam is clear on the fluorescent screen.
+    \item Record the accelerating voltage $V$ and the coil current $I$.
+    \item Record the coordinates of two points on the beam to obtain $x_1$, $x_2$, $y_1$, and $y_2$.
+    \item Repeat the measurements for each selected accelerating voltage.
+    \item Calculate $x$, $y$, $r$, $B$, and $e/m$ from the recorded values.
+\end{enumerate}
+
+
+
+\section*{Results}
+\begin{align*}
+    r_1 &= \frac{0.080^2+0.020^2}{2(0.020)}=0.170\ \mathrm{m}, \\
+    B_1 &= (4.2314\times10^{-3})(0.25)=1.06\times10^{-3}\ \mathrm{T}, \\
+    \left(\frac{e}{m}\right)_1 &= \frac{2(2000)}{B_1^2r_1^2}=1.24\times10^{11}\ \mathrm{C\,kg^{-1}}.
+\end{align*}
+The same equations were applied to each measurement in Table 1. The 5 kV measurement
+was excluded because its measured radius was inconsistent with the other measurements.
+
+\begin{minipage}{0.93\linewidth}
+\centering
+\textbf{Table 1: Experimental $e/m$ values} \\
+\vspace{5pt}
+\renewcommand{\arraystretch}{1.3}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{c c c c c}
+\hline
+\textbf{$V$ (kV)} & \textbf{$I$ (A)} & \textbf{$r$ (cm)} & \textbf{$B$ (T)} & \textbf{$e/m$ (C/kg)} \\
+\hline
+2.0 & 0.25 & 17.0 & $1.06\times10^{-3}$ & $1.24\times10^{11}$ \\
+2.5 & 0.18 & 16.9 & $7.62\times10^{-4}$ & $3.01\times10^{11}$ \\
+3.0 & 0.20 & 18.5 & $8.46\times10^{-4}$ & $2.45\times10^{11}$ \\
+3.5 & 0.19 & 18.5 & $8.04\times10^{-4}$ & $3.16\times10^{11}$ \\
+4.0 & 0.18 & 18.5 & $7.62\times10^{-4}$ & $4.03\times10^{11}$ \\
+4.5 & 0.18 & 18.5 & $7.62\times10^{-4}$ & $4.53\times10^{11}$ \\
+\hline
+\multicolumn{4}{r}{\textbf{Mean $e/m$:}} & $3.07\times10^{11}$ \\
+\hline
+\end{tabular}%
+}
+\end{minipage}
+
+\begin{equation*}
+\left(\frac{e}{m}\right)_{\mathrm{lit}}=1.7588\times10^{11}\ \mathrm{C\,kg^{-1}}
+\end{equation*}
+\begin{equation*}
+\begin{aligned}
+\%\,\mathrm{error} &= \frac{|(e/m)_{\mathrm{exp}}-(e/m)_{\mathrm{lit}}|}
+{(e/m)_{\mathrm{lit}}}\times100, \\
+\%\,\mathrm{error}_{\mathrm{mean}}
+ &=\frac{|3.07\times10^{11}-1.7588\times10^{11}|}
+{1.7588\times10^{11}}\times100 \\
+ &\approx 74.6\%.
+\end{aligned}
+\end{equation*}
+
+\section*{Discussion}
+The measured value of $e/m$ is higher than the accepted value. The percentage error is
+$74.6\%$. This difference can come from errors in measuring $x$ and $y$, reading the
+current, or aligning the electron beam. Since the radius is used as $r^2$ in the formula,
+a small radius error produces a larger error in $e/m$.
+
+\section*{Conclusion}
+The charge-to-mass ratio of the electron was determined using the motion of the electron
+beam in a Helmholtz magnetic field. The mean experimental result was
+$3.07\times10^{11}\ \mathrm{C\,kg^{-1}}$. The result is not close to the accepted value,
+so more careful measurements and better beam alignment are needed.
+\end{multicols}
+
+\end{document}

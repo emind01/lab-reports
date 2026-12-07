@@ -1,0 +1,9 @@
+color,side,angle_deg,stopping_potential_V
+Violet,Right,15,5.30
+Violet,Left,15,3.30
+Green,Right,19,1.35
+Green,Left,19,1.10
+Yellow,Right,20.6,0.90
+Yellow,Left,21,0.71
+Red,Right,22,1.30
+Red,Left,22,0.46

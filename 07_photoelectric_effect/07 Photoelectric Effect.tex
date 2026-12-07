@@ -1,0 +1,401 @@
+\documentclass[a4paper,10pt]{report}
+\usepackage{graphicx}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.5cm]{geometry} % Reduced margins for less whitespace
+\usepackage{multicol}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{pgfplots}
+\usepackage{palatino}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\pgfplotsset{compat=1.18}
+
+\lstset{frame=, basicstyle={\footnotesize\ttfamily}}
+
+\begin{document}
+
+\raggedbottom
+\setstretch{1.05}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Photoelectric Effect\par}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+
+% Compact Title Section
+\begin{center}
+{\Large \bfseries Photoelectric Effect\par}
+\vspace{3pt}
+{\normalsize Muhammed Emin Duran | 0412220007\par}
+\vspace{4pt}
+\rule{\textwidth}{1pt}
+\end{center}
+
+\vspace{2pt}
+
+\setlength{\columnsep}{20pt}
+\setlength{\columnseprule}{0.5pt}
+
+\begin{multicols}{2}
+
+\section*{Introduction}
+The purpose of this experiment is to observe the photoelectric effect.
+The stopping potentials for mercury spectral lines of different frequencies
+are used to determine Planck's constant and the work function and threshold
+frequency of the photocathode.
+
+\section*{Theory}
+
+\subsection*{Photoelectric Effect and Einstein's Equation}
+When light falls on a metal surface, it can release electrons from the
+metal. This is called the photoelectric effect, and the emitted electrons
+are called photoelectrons. In Einstein's explanation, light consists of
+photons. The energy of a photon is given by the Planck relation,
+\begin{equation}
+    E_{\mathrm{photon}}=h\nu,
+\end{equation}
+where $h$ is Planck's constant and $\nu$ is the frequency of the light.
+
+The work function $\Phi$ is the minimum energy needed for an electron
+to escape from the metal surface into vacuum. Its value depends on the
+surface material. In single-photon photoemission, the threshold energy
+$E_{\mathrm{th}}$ is the minimum energy that an incident photon must
+supply to release an electron. It equals the work function:
+\begin{equation}
+    E_{\mathrm{th}}=\Phi.
+\end{equation}
+For a photoelectron that escapes with the maximum kinetic energy,
+conservation of energy gives
+\begin{equation}
+    E_{\mathrm{photon}}=\Phi+K_{\max},
+    \qquad K_{\max}=\frac{1}{2}m_e v_{\max}^2,
+\end{equation}
+where $m_e$ is the electron mass and $v_{\max}$ is the maximum speed of
+the emitted electrons. Substituting $E_{\mathrm{photon}}=h\nu$ and solving
+for $K_{\max}$ gives Einstein's photoelectric equation:
+\begin{equation}
+    K_{\max}=h\nu-\Phi.
+    \label{eq:photoelectric-energy}
+\end{equation}
+The threshold frequency $\nu_0$ is the lowest light frequency that can
+produce photoemission. At this frequency, the photon has exactly the
+threshold energy, so $K_{\max}=0$ and $h\nu_0=E_{\mathrm{th}}=\Phi$.
+Therefore,
+\begin{equation}
+    \nu_0=\frac{\Phi}{h}.
+    \label{eq:threshold-frequency}
+\end{equation}
+Below this frequency, photoelectrons are not emitted. Above the threshold,
+increasing the frequency increases $K_{\max}$. At a fixed frequency,
+increasing the light intensity increases the photocurrent while
+$K_{\max}$ stays constant.
+
+\subsection*{Stopping Potential}
+The photoelectrons emitted from the photocathode can reach the collector
+and produce a photocurrent. When the collector is negative relative to
+the photocathode, the electric field opposes their motion. The change in
+electric potential energy of a charge $q$ across a potential difference
+$\Delta V$ is
+\begin{equation}
+    \Delta U=q\Delta V.
+\end{equation}
+The stopping potential $V_d$ is the magnitude of the retarding voltage
+at which the photocurrent falls to zero. For an electron, $q=-e$, where
+$e$ is the magnitude of the electron charge. Since $\Delta V=-V_d$, the
+electron must overcome an energy barrier of $eV_d$. At this voltage,
+even the fastest photoelectrons are stopped. Conservation of energy gives
+\begin{equation}
+    K_{\max}=eV_d,
+    \qquad eV_d=h\nu-\Phi.
+    \label{eq:stopping-potential}
+\end{equation}
+
+\subsection*{Diffraction Grating and Light Frequency}
+A diffraction grating separates the spectral lines of the mercury lamp.
+For light incident normally on the grating, the path difference between
+rays from adjacent grooves is $d\sin\theta$, where $d$ is the groove
+spacing and $\theta$ is the angle measured from the central maximum.
+Constructive interference occurs when this difference is an integer
+multiple of the wavelength:
+\begin{equation}
+    m\lambda=d\sin\theta,
+    \qquad m=0,1,2,\ldots
+\end{equation}
+Here $m$ is the diffraction order and $\lambda$ is the wavelength.
+The grating has $600$ lines per millimetre, so
+$d=1/(600\,\mathrm{mm}^{-1})\approx1.67\times10^{-6}\,\mathrm{m}$.
+The first-order lines are used in this experiment, so $m=1$.
+Using the wave relation $c=\lambda\nu$, where $c$ is the speed of light,
+the wavelength and frequency are obtained from the diffraction angle:
+\begin{equation}
+    \lambda=d\sin\theta,
+    \qquad \nu=\frac{c}{d\sin\theta}.
+    \label{eq:grating-frequency}
+\end{equation}
+
+\subsection*{Determination of Planck's Constant}
+For two spectral lines with frequencies $\nu_1$ and $\nu_2$, the work
+function is the same because both lines illuminate the same photocathode.
+Equation~\eqref{eq:stopping-potential} gives
+\begin{align*}
+    eV_{d,1}&=h\nu_1-\Phi,\\
+    eV_{d,2}&=h\nu_2-\Phi.
+\end{align*}
+Subtracting the second equation from the first cancels $\Phi$ and gives
+\begin{equation}
+    h=e\frac{V_{d,1}-V_{d,2}}{\nu_1-\nu_2}.
+    \label{eq:planck-pair}
+\end{equation}
+This equation is used to obtain four estimates of $h$ from pairs of lines.
+
+Planck's constant can also be found from a graph of stopping potential
+against frequency. Dividing Eq.~\eqref{eq:stopping-potential} by $e$ gives
+\begin{equation}
+    V_d=\frac{h}{e}\nu-\frac{\Phi}{e}.
+    \label{eq:stopping-potential-fit}
+\end{equation}
+For a fitted line $V_d=a\nu+b$, the slope $a$ gives $h=ea$ and the
+voltage intercept $b$ gives $\Phi=-eb$. The frequency-axis intercept
+occurs at $V_d=0$ and gives the threshold frequency
+$\nu_0=-b/a=\Phi/h$. Multiplying the stopping potentials by $e$ gives
+the maximum kinetic energies. In a graph of $K_{\max}$ against $\nu$,
+the slope is $h$ and the energy intercept is $-\Phi$.
+
+\section*{Experimental Method}
+\begin{enumerate}
+    \item Turn on the $80\,\mathrm{W}$ mercury lamp. Let it warm up for
+    about 15 minutes, as specified in the manual.
+    \item Use the slit and convex lens ($f=100\,\mathrm{mm}$) to direct
+    the light onto the grating.
+    \item Turn the goniometer arm to bring each first-order line to the
+    photocell. Record the angles for violet, green, yellow, and red on
+    both sides of the central maximum.
+    \item Place the filter before reading the voltage for yellow or red.
+    Use $525\,\mathrm{nm}$ for yellow and $580\,\mathrm{nm}$ for red.
+    The filters reduce second-order ultraviolet light.
+    \item Wait for the voltage to settle at each position. Read the
+    stopping potential from the multimeter.
+    \item Use Eq.~\eqref{eq:grating-frequency} to find the wavelength and
+    frequency of each line. Use the frequencies and stopping potentials
+    for the pair calculations and the linear fit.
+\end{enumerate}
+
+\end{multicols}
+
+\section*{Results}
+
+\begin{center}
+\textbf{Table 1. Raw readings.}
+\par\smallskip
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lcccc}
+\hline
+Color & Right angle ($^\circ$) & Left angle ($^\circ$)
+      & Right stopping potential (V) & Left stopping potential (V) \\
+\hline
+Violet & 15 & 15 & 5.30 & 3.30 \\
+Green  & 19 & 19 & 1.35 & 1.10 \\
+Yellow & 20.6 & 21 & 0.90 & 0.71 \\
+Red    & 22 & 22 & 1.30 & 0.46 \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection*{Wavelength, Frequency, and Kinetic Energy}
+Each side was calculated separately. For the right-side yellow line,
+\begin{align*}
+\lambda &= \frac{10^{-3}\,\mathrm{m}}{600}\sin 20.6^\circ
+         =586.4\,\mathrm{nm}, \\
+\nu &= \frac{c}{\lambda}=5.112\times10^{14}\,\mathrm{Hz}, \\
+K_{\max} &= eV_d=e(0.90\,\mathrm{V})=0.90\,\mathrm{eV}.
+\end{align*}
+
+\begin{center}
+\textbf{Table 2. Right-side results.}
+\par\smallskip
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lcccc}
+\hline
+Color & Wavelength (nm) & Frequency ($10^{14}$ Hz)
+      & \shortstack{Stopping\\potential (V)}
+      & \shortstack{Maximum kinetic\\energy (eV)} \\
+\hline
+Violet & 431.4 & 6.950 & 5.30 & 5.30 \\
+Green  & 542.6 & 5.525 & 1.35 & 1.35 \\
+Yellow & 586.4 & 5.112 & 0.90 & 0.90 \\
+Red    & 624.3 & 4.802 & 1.30 & 1.30 \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\textbf{Table 3. Left-side results.}
+\par\smallskip
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lcccc}
+\hline
+Color & Wavelength (nm) & Frequency ($10^{14}$ Hz)
+      & \shortstack{Stopping\\potential (V)}
+      & \shortstack{Maximum kinetic\\energy (eV)} \\
+\hline
+Violet & 431.4 & 6.950 & 3.30 & 3.30 \\
+Green  & 542.6 & 5.525 & 1.10 & 1.10 \\
+Yellow & 597.3 & 5.019 & 0.71 & 0.71 \\
+Red    & 624.3 & 4.802 & 0.46 & 0.46 \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection*{Wavelength Comparison}
+We compared the measured wavelengths with the reference values in the
+UNC Wilmington lab handout \href{https://people.uncw.edu/olszewski/labsummer2/laboratory/mercury.pdf}{\textit{The Mercury Spectrum}}.
+
+\begin{center}
+\textbf{Table 4. Mercury wavelengths.}
+\par\smallskip
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lccc}
+\hline
+Color & Right wavelength (nm) & Left wavelength (nm) & Reference (nm) \\
+\hline
+Violet & 431.4 & 431.4 & 435.8 \\
+Green  & 542.6 & 542.6 & 546.1 \\
+Yellow & 586.4 & 597.3 & 577.0, 579.1 \\
+Red    & 624.3 & 624.3 & --- \\
+\hline
+\end{tabular}
+\end{center}
+The violet and green wavelengths are close to the reference values.
+The yellow wavelengths differ more, especially on the left side.
+The handout gives no reference value for the red line.
+
+\subsection*{Planck's Constant from Pairs of Lines}
+The same four pairs were used for both sides. The pairs with the
+four largest frequency differences were selected. Each pair was ranked by its smaller frequency gap across the two sides.
+A larger gap reduces the effect of a voltage error on the estimate.
+Using Eq.~\eqref{eq:planck-pair}, the violet and green lines give
+\begin{align*}
+h_{\mathrm{R}} &=
+(1.60218\times10^{-19}\,\mathrm{C})
+\frac{(5.30-1.35)\,\mathrm{V}}{(6.950-5.525)\times10^{14}\,\mathrm{Hz}}
+\approx 4.44\times10^{-33}\,\mathrm{J\,s}, \\
+h_{\mathrm{L}} &=
+(1.60218\times10^{-19}\,\mathrm{C})
+\frac{(3.30-1.10)\,\mathrm{V}}{(6.950-5.525)\times10^{14}\,\mathrm{Hz}}
+\approx 2.47\times10^{-33}\,\mathrm{J\,s}.
+\end{align*}
+
+\begin{center}
+\textbf{Table 5. Pair estimates of Planck's constant.}
+\par\smallskip
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lcc}
+\hline
+Pair of spectral lines & Right side ($10^{-33}$ J\,s)
+                       & Left side ($10^{-33}$ J\,s) \\
+\hline
+Violet and red & 2.98 & 2.12 \\
+Violet and yellow & 3.84 & 2.15 \\
+Violet and green & 4.44 & 2.47 \\
+Green and red & 0.11 & 1.42 \\
+\hline
+Mean & 2.84 & 2.04 \\
+Sample standard deviation & 1.92 & 0.44 \\
+\hline
+\end{tabular}
+\end{center}
+The sample standard deviation shows how much the four estimates vary.
+Several pairs share the same spectral lines, so the estimates are related.
+
+\subsection*{Graphical Method}
+The stopping potential was fitted separately for each side using all
+four lines. Let $x=\nu/(10^{14}\,\mathrm{Hz})$. The fitted equations are
+\begin{align*}
+V_{d,\mathrm{R}} &= (2.0723x-9.3866)\,\mathrm{V}, \\
+V_{d,\mathrm{L}} &= (1.3351x-6.0491)\,\mathrm{V}.
+\end{align*}
+
+\begin{center}
+\includegraphics[width=0.69\textwidth]{figures/plots/stopping_potential_vs_frequency.pdf}
+\par\smallskip
+\textbf{Figure 1. Stopping potential and kinetic energy.}
+\end{center}
+
+In Fig.~1, the stopping potential in volts and the maximum kinetic
+energy in electronvolts have the same numerical values. The slope on
+the voltage scale gives $h/e$. For example, the right-side fit gives
+\[
+h=e\frac{2.0723\,\mathrm{V}}{10^{14}\,\mathrm{Hz}}
+  =3.320\times10^{-33}\,\mathrm{J\,s}.
+\]
+The right-side voltage intercept is $-9.3866\,\mathrm{V}$. Setting the
+right-side fit to zero gives the threshold frequency. The two
+calculations are
+\begin{align*}
+\Phi_{\mathrm R} &= -e(-9.3866\,\mathrm{V})=9.387\,\mathrm{eV}, \\
+\nu_{0,\mathrm R} &= \frac{9.3866}{2.0723}\times10^{14}\,\mathrm{Hz}
+                  =4.530\times10^{14}\,\mathrm{Hz}.
+\end{align*}
+Table 6 gives the results for both sides.
+
+\begin{center}
+\textbf{Table 6. Fit results.}
+\par\smallskip
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lcc}
+\hline
+Quantity & Right side & Left side \\
+\hline
+Planck's constant ($10^{-33}$ J\,s) & 3.320 & 2.139 \\
+Percentage error in Planck's constant (\%) & 401.1 & 222.8 \\
+Work function (eV) & 9.387 & 6.049 \\
+Threshold frequency ($10^{14}$ Hz) & 4.530 & 4.531 \\
+\hline
+\end{tabular}
+\end{center}
+Both graphical estimates of $h$ are higher than the accepted value
+of $6.626\times10^{-34}\,\mathrm{J\,s}$.
+
+\begin{multicols}{2}
+
+\section*{Discussion}
+Both methods gave values of Planck's constant above the accepted value.
+The errors from the linear fits were $401.1\%$ on the right and
+$222.8\%$ on the left. The violet line was at $15^\circ$ on both sides,
+but its stopping potential was $5.30\,\mathrm{V}$ on the right and
+$3.30\,\mathrm{V}$ on the left. Since violet has the highest frequency,
+the larger right-side voltage makes the right-side slope steeper.
+
+On the right side, the red stopping potential was $1.30\,\mathrm{V}$,
+while the yellow value was $0.90\,\mathrm{V}$. Red has a lower
+frequency, so Einstein's equation predicts a lower stopping potential
+for red. The manual warns that second-order ultraviolet light can
+overlap these lines. If some of this light reached the photocell,
+it could have increased the measured stopping potential. The voltage
+readings do not establish the cause. The differences between the
+calculated and reference wavelengths also suggest possible errors in
+setting the angle or centering the spectral lines.
+
+The two fits give nearly the same threshold frequency, about
+$4.53\times10^{14}\,\mathrm{Hz}$. Each threshold is found by extending its fitted line to zero voltage. The fitted work functions still differ
+by about $3.34\,\mathrm{eV}$, so the similar thresholds can occur
+even with substantially different fit parameters.
+
+\section*{Conclusion}
+The photoelectric effect was studied using four mercury spectral lines.
+The linear fits gave $h=3.32\times10^{-33}\,\mathrm{J\,s}$ on the right
+and $2.14\times10^{-33}\,\mathrm{J\,s}$ on the left. Both values were
+higher than the accepted value. The fitted work functions were
+$9.39\,\mathrm{eV}$ on the right and $6.05\,\mathrm{eV}$ on the left.
+Both fits gave a threshold frequency of about
+$4.53\times10^{14}\,\mathrm{Hz}$.
+
+\end{multicols}
+
+\end{document}

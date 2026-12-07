@@ -1,0 +1,350 @@
+\documentclass[a4paper,10pt]{report}
+\usepackage{graphicx}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.5cm]{geometry}
+\usepackage{multicol}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{pgfplots}
+\usepackage{palatino}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{listings}
+\usepackage{tikz}
+
+\pgfplotsset{compat=1.18}
+\lstset{frame=, basicstyle={\footnotesize\ttfamily}}
+
+\begin{document}
+
+\raggedbottom
+\setstretch{1.05}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Electron Spin Resonance (ESR)\par}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{21pt}
+
+\begin{center}
+{\Large \bfseries Electron Spin Resonance (ESR)\par}
+\vspace{3pt}
+{\normalsize Muhammed Emin Duran | 0412220007\par}
+\vspace{4pt}
+\rule{\textwidth}{1pt}
+\end{center}
+
+\vspace{2pt}
+
+\setlength{\columnsep}{20pt}
+\setlength{\columnseprule}{0.5pt}
+
+\begin{multicols}{2}
+
+\section*{Introduction}
+This experiment studies electron spin using a DPPH
+(Diphenylpicrylhydrazyl) sample. The main goals are to determine the Land\'e
+$g$-factor and measure the full width at half maximum (FWHM) of the resonance
+signal.
+
+\section*{Theory and Methods}
+
+\subsection*{Basic ESR Principle}
+
+Electron spin resonance (ESR) studies substances containing unpaired electrons.
+An unpaired electron has a spin and a magnetic moment. In a pair of electrons,
+the opposite spins mostly cancel, so the pair does not produce a strong net
+magnetic moment. DPPH is useful because it has one unpaired electron.
+
+The sample is placed in a magnetic field produced by the Helmholtz coils. The
+field separates the possible spin energy levels. The ESR resonator supplies
+electromagnetic radiation with a fixed frequency. When the photon energy
+$hf$ matches the energy difference between the spin levels, the electron
+absorbs energy. This is the resonance condition:
+\begin{equation*}
+	hf=\left|\Delta E\right|.
+\end{equation*}
+
+The coil current determines the magnetic field. Therefore, the current at
+resonance gives the resonance field $B_r$. The Land\'e $g$-factor compares the
+measured magnetic response with the expected response of an electron. The
+width of the resonance signal is called the full width at half maximum (FWHM).
+It is found from the difference between the two currents at half of the
+signal height. In this experiment, the resonance position is used to find
+$g$, and the signal width is used to find the FWHM.
+
+\subsection*{Magnetic Moments and the Land\'e Factor}
+
+For a circular electron orbit, the current is charge divided by the period.
+Using $T=2\pi/\omega$ and $A=\pi R^2\vec{e}$ gives
+\begin{equation*}
+I=\frac{-e}{T}=-\frac{e\omega}{2\pi},
+\qquad
+\vec{A}=\pi R^2\vec{e}.
+\end{equation*}
+The orbital magnetic moment is therefore
+\begin{equation}
+\vec{\mu}_{\mathrm{orbital}}=I\vec{A}
+=-\frac{e\omega R^2}{2}\vec{e}.
+\end{equation}
+Here, the relation $\vec{\mu}=I\vec{A}$ comes from the definition of the
+magnetic moment of a current loop.
+For circular motion, $\vec{L}=m_e\omega R^2\vec{e}$, so substituting this
+relation gives
+\begin{equation}
+\vec{\mu}_{\mathrm{orbital}}=-\frac{e}{2m_e}\vec{L}.
+\end{equation}
+The orbital Land\'e factor is defined by
+$\vec{\mu}_{\mathrm{orbital}}=-g_{\mathrm{orbital}}e\vec{L}/(2m_e)$.
+Comparing this definition with the result above shows that no extra factor is
+needed, so $g_{\mathrm{orbital}}=1$. The electron spin is
+intrinsic angular momentum, so its magnetic moment is written as
+\begin{equation}
+\vec{\mu}_{\mathrm{spin}}
+=-g_{\mathrm{spin}}\frac{e}{2m_e}\vec{S}.
+\end{equation}
+
+Angular momentum has discrete values. For an electron, $S=1/2$ and
+$S_z=\pm\hbar/2$, where $\hbar=h/(2\pi)$. The magnetic-moment unit is the
+Bohr magneton,
+\begin{equation}
+\mu_B=\frac{e\hbar}{2m_e}.
+\end{equation}
+For DPPH, the unpaired electron has no orbital angular momentum, so $L=0$.
+Its spin is $S=1/2$, and because $J=L+S$ for $L=0$, $J=1/2$. The general
+Land\'e-factor expression comes from adding the orbital and spin moments,
+\begin{equation*}
+\vec{\mu}_J=-\frac{e}{2m_e}
+\left(\vec{L}+g_{\mathrm{spin}}\vec{S}\right),
+\qquad
+\vec{J}=\vec{L}+\vec{S}.
+\end{equation*}
+Taking the component along $\vec{J}$ gives the general Land\'e-factor
+expression
+\begin{equation}
+g_J=1+\frac{J(J+1)+S(S+1)-L(L+1)}{2J(J+1)}.
+\end{equation}
+Substituting $J=S=1/2$ and $L=0$ gives
+\begin{equation*}
+g_J=1+\frac{3/4+3/4}{3/2}=2.
+\end{equation*}
+Thus, the expected value for DPPH is approximately $g_J=2$.
+
+\subsection*{Resonance and the Experimental $g$-Factor}
+
+In a magnetic field, the interaction energy is $E=-\vec{\mu}\cdot\vec{B}$.
+For a field along the $z$-axis, the energy of a level is
+$E_{m_J}=g_J\mu_B m_JB$. Therefore, for an allowed transition with
+$|\Delta m_J|=1$, the energy separation is
+\begin{equation}
+|\Delta E|=\mu_B g_J B.
+\end{equation}
+The resonator supplies photons with energy $E_{\mathrm{photon}}=hf$. At
+resonance, the photon energy equals the level separation:
+\begin{equation}
+hf=|\Delta E|=\mu_B g_J B_r.
+\label{eq:resonance-g}
+\end{equation}
+Rearranging this equation gives the Land\'e factor used in the experiment:
+\begin{equation*}
+g_J=\frac{hf}{\mu_B B_r}.
+\end{equation*}
+Using the manual values $h=6.63\times10^{-34}\ \mathrm{J\,s}$,
+$f=146\times10^6\ \mathrm{Hz}$, and
+$\mu_B=9.27\times10^{-24}\ \mathrm{A\,m^2}$ gives
+$hf/\mu_B=1.043\times10^{-2}\ \mathrm{T}$. This constant is used below to
+connect the measured resonance field to the Land\'e factor.
+
+\subsection*{Helmholtz-Coil Field}
+
+The two Helmholtz coils produce an approximately uniform field near the
+sample. For $N=241$ turns and radius $R=4.8\times10^{-2}\ \mathrm{m}$, the
+Helmholtz-coil equation is
+\begin{equation}
+B=\mu_0\frac{8NI}{\sqrt{125}R}
+=\left(4\pi\times10^{-7}\right)
+\frac{8(241)I}{\sqrt{125}(4.8\times10^{-2})}.
+\label{eq:field-current}
+\end{equation}
+Using $\mu_0=4\pi\times10^{-7}\ \mathrm{T\,m/A}$, this becomes
+\begin{equation*}
+B=4.07\times10^{-3}\frac{\mathrm{T}}{\mathrm{A}}I.
+\end{equation*}
+The first form is the Helmholtz-coil formula, and the second form is the
+calibration used to convert coil current into magnetic field.
+At resonance, $I=I_r$ and $B=B_r$. Substituting Eq.~\eqref{eq:field-current}
+into Eq.~\eqref{eq:resonance-g} gives the working equation
+\begin{equation}
+g_J=\frac{1.043\times10^{-2}\ \mathrm{T}}
+{(4.07\times10^{-3}\ \mathrm{T/A})I_r}
+=\frac{2.565\ \mathrm{A}}{I_r}.
+\label{eq:g-resonant-current}
+\end{equation}
+This equation is applied to each resonant-current measurement.
+
+\subsection*{FWHM and Magnetic-Field Width}
+
+The FWHM is measured using the two coil currents $I_1$ and $I_2$ at the
+half-maximum points of the resonance signal. Their current difference is
+\begin{equation}
+\Delta I=|I_1-I_2|.
+\label{eq:fwhm-current}
+\end{equation}
+Because the coil field is proportional to current, the corresponding field
+width is
+\begin{equation}
+\begin{aligned}
+\Delta B&=|B_1-B_2|=|kI_1-kI_2| \\
+&=k|I_1-I_2|=k\Delta I \\
+&=4.07\times10^{-3}\frac{\mathrm{T}}{\mathrm{A}}\Delta I.
+\end{aligned}
+\label{eq:fwhm-field}
+\end{equation}
+The manual gives the comparison value
+$\Delta B_{\mathrm{lit}}=2.8\times10^{-4}\ \mathrm{T}$.
+
+\subsection*{Experimental Procedure and Calculation Workflow}
+
+The experiment has two measurement parts: three resonant-current trials for
+the Land\'e factor and one half-maximum-width measurement for the FWHM.
+
+\textbf{Part A: Resonant current and Land\'e factor}
+\begin{enumerate}
+\item Set the DC voltage to zero and set the current range to $5\ \mathrm{A}$.
+\item Set the AC voltage to $2\ \mathrm{V}$ and switch on the main power unit,
+the ESR power unit, and the oscilloscope.
+\item Press the bridge-balancing control. Set the resonator controls to the
+manual's initial positions: $R$ in the center and $C$ fully to the left.
+\item Select X-Y mode. Set channel X to GND, channel Y to DC, and both
+sensitivities initially to $1\ \mathrm{V/cm}$.
+\item Center the displayed point using the position controls. Then set channel
+X to DC and activate the ESR signal so that a horizontal line appears.
+\item Increase the DC voltage until the multimeter reads approximately
+$1.3\ \mathrm{A}$.
+\item Slowly turn the resonator $C$ control until the ESR signal appears.
+Adjust $C$ until the signal is symmetric and has a clear minimum.
+\item Move the minimum to the $y$-axis by adjusting the DC voltage, then refine
+the symmetry with $C$. This is the resonant signal.
+\item Record the multimeter current as $I_r$. Repeat the resonance adjustment
+two more times and record $I_{r,1}$, $I_{r,2}$, and $I_{r,3}$.
+\item Use Eq.~\eqref{eq:field-current} to calculate each resonant field and
+Eq.~\eqref{eq:g-resonant-current} to calculate each Land\'e factor. Then
+calculate the mean value from the three trials.
+\end{enumerate}
+
+\textbf{Part B: FWHM measurement}
+\begin{enumerate}
+\item Keep the X and Y sensitivities unchanged. Adjust the position controls so
+that the x-axis passes through half the height of the resonance signal.
+\item Identify the right and left intersections of the signal with this
+half-maximum level.
+\item Turn off the AC voltage and reconnect the resonator to the DC input as
+specified in the manual. Move the X-channel BNC cable to the direct-voltage
+input using the adapter.
+\item Adjust the DC voltage until only one point is visible, then place the
+point on the x-axis without changing the channel sensitivities.
+\item Move the point to the first half-maximum intersection and record the
+multimeter current as $I_1$.
+\item Move it to the second intersection and record the current as $I_2$.
+\item Use Eqs.~\eqref{eq:fwhm-current} and \eqref{eq:fwhm-field} to calculate
+the current width and the magnetic-field FWHM. Compare it with the literature value
+$\Delta B_{\mathrm{lit}}=2.8\times10^{-4}\ \mathrm{T}$.
+\end{enumerate}
+
+\section*{Results}
+
+\noindent\textbf{Table 1: Constants.}
+\par\smallskip
+\begingroup
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{l c}
+\hline
+Quantity & Value \\
+\hline
+Resonance frequency, $f$ & $146\ \mathrm{MHz}$ \\
+Bohr magneton, $\mu_B$ & $9.27\times10^{-24}\ \mathrm{A\,m^2}$ \\
+Field calibration, $k$ & $4.07\times10^{-3}\ \mathrm{T/A}$ \\
+Literature Land\'e factor, $g_{\mathrm{lit}}$ & $2.0037$ \\
+Literature FWHM, $\Delta B_{\mathrm{lit}}$ & $2.8\times10^{-4}\ \mathrm{T}$ \\
+\hline
+\end{tabular}
+\endgroup
+\par\medskip
+
+\noindent\textbf{Table 2: Resonance results.}
+\par\smallskip
+\begingroup
+\centering
+\renewcommand{\arraystretch}{1.4}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{c c c c}
+\hline
+Trial & Resonant current $I_{r,i}$ (A) & Resonant field $B_{r,i}$ (T) & $g_i$ \\
+\hline
+1 & 1.26 & $5.13\times10^{-3}$ & 2.04 \\
+2 & 1.24 & $5.05\times10^{-3}$ & 2.07 \\
+3 & 1.25 & $5.09\times10^{-3}$ & 2.05 \\
+\hline
+\multicolumn{3}{r}{Mean $\bar{g}$} & 2.05 \\
+\hline
+\end{tabular}
+}%
+\endgroup
+\par\medskip
+
+The mean Land\'e factor calculated from the three trials is $\bar{g}\approx2.05$.
+
+\begin{center}
+\fbox{\(
+\begin{gathered}
+	\bar{g}=2.05 \\
+	\text{relative error}=2.41\%
+\end{gathered}
+\)}
+\end{center}
+
+\medskip
+\subsection*{FWHM calculation}
+
+The two currents are the positions where the resonance signal intersects the
+half-maximum level:
+\begin{align*}
+	I_1 &= 0.15\ \mathrm{A}, \\
+	I_2 &= 0.09\ \mathrm{A}, \\
+	\Delta I &= |I_1-I_2| \\
+	&= |0.15-0.09| \\
+	&= 0.06\ \mathrm{A}, \\
+	\Delta B &= k\Delta I \\
+	&= (4.07\times10^{-3})(0.06) \\
+	&= 2.44\times10^{-4}\ \mathrm{T}.
+\end{align*}
+
+The literature value is $\Delta B_{\mathrm{lit}}=2.8\times10^{-4}\ \mathrm{T}$,
+so the relative error is
+\begin{equation*}
+	\frac{|\Delta B-\Delta B_{\mathrm{lit}}|}{\Delta B_{\mathrm{lit}}}
+	\times100\%=12.8\%.
+\end{equation*}
+
+\begin{center}
+\fbox{\(
+\begin{gathered}
+	\Delta I=0.06\ \mathrm{A} \\
+	\Delta B=2.44\times10^{-4}\ \mathrm{T} \\
+	\text{relative error}=12.8\%
+\end{gathered}
+\)}
+\end{center}
+
+\columnbreak
+\section*{Discussion and Conclusion}
+The ESR experiment gave $\bar{g}=2.05$, which is close to the expected value of
+$2.0037$. The measured FWHM was
+$2.44\times10^{-4}\ \mathrm{T}$, with an error of $12.8\%$. This larger error
+was mainly caused by reading the two half-maximum points. Overall, the
+Land\'e-factor result agreed well with the expected value.
+
+\end{multicols}
+
+\end{document}

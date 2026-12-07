@@ -1,0 +1,12 @@
+.private/
+/references/The Physics of Atoms and Quanta*.pdf
+/REPORT_STYLE.md
+
+# Generated files
+/0[1-8]_*/build/
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.synctex.gz
+__pycache__/

@@ -1,0 +1,343 @@
+\documentclass[a4paper,10pt]{report}
+\usepackage{graphicx}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.5cm]{geometry} % Reduced margins for less whitespace
+\usepackage{multicol}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{pgfplots}
+\usepackage{palatino}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{listings}
+\usepackage{tikz}
+
+\pgfplotsset{compat=1.18}
+
+\lstset{frame=, basicstyle={\footnotesize\ttfamily}}
+
+\begin{document}
+
+\raggedbottom
+\setstretch{1.05}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Atomic Spectra and Determination of Rydberg's Constant\par}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+
+% Compact Title Section
+\begin{center}
+{\Large \bfseries Atomic Spectra and Determination of Rydberg's Constant\par}
+\vspace{3pt}
+{\normalsize Muhammed Emin Duran | 041222007\par}
+\vspace{4pt}
+\rule{\textwidth}{1pt}
+\end{center}
+
+\vspace{2pt}
+
+\setlength{\columnsep}{20pt}
+\setlength{\columnseprule}{0.5pt}
+
+\begin{multicols}{2}
+
+\section*{Introduction}
+The purpose of this experiment is to investigate the relationship between
+the atomic spectra and the energy levels of atoms, and to find 
+the Rydberg's constant.
+
+\section*{Theory and Methods}
+According to the Bohr model of the atom, he proposed these postulates:
+\begin{enumerate}
+	\item \textbf{Fixed Orbits:} Electrons move around the nucleus
+	only in specific, circular paths called stationary orbits
+	without losing energy.
+	\item \textbf{Quantized Angular Momentum:} The angular momentum
+	of an electron in these allowed orbits is quantized, meaning 
+	it only can take specific values. 
+	$L = n\hbar, \quad n = 1, 2, 3, \ldots$
+	\item \textbf{Energy Transitions:} An electron emits or absorbs
+	energy (as photon) only when it jumps from one orbit to another
+	, where the energy change equals the difference between the
+	two levels.
+	$\Delta E = hf$
+\end{enumerate}
+\textbf{Absorption:} The passage ot an atom from one energy level
+to a higher energy level by taking energy.
+\textbf{Spontaneous emission:}The radiation of an atom that has
+passed to a higher energy level with an energy equal to the the
+difference between the two energy levels as it passes back to the
+lower energy level. \\
+
+The energy levels of any steady state of the hydrogen is given
+by the formula:
+\begin{equation}
+	E_n = -\frac{1}{8} \frac{e^4 m_e}{\epsilon_0^2 h^2} \frac{1}{n^2} \quad n = 1, 2, 3 ...
+\end{equation}
+Where $n$ is the "Principal Quantum Number"	
+For the Hydrogen atom;
+\begin{equation}
+	E_n=-\frac{-13,6}{n2} \quad n = 1, 2, 3 ...
+\end{equation}
+The wavelength of the spectral tansition can be calculated as:
+\begin{equation}
+	E_{n_1} = -\frac{1}{8} \frac{e^4 m_e}{\epsilon_0^2 h^2} \frac{1}{n_1^2},  \quad 
+	E_{n_2} = -\frac{1}{8} \frac{e^4 m_e}{\epsilon_0^2 h^2} \frac{1}{n_2^2},  \quad
+\end{equation}
+\begin{equation}
+	\Delta E = E_{n_2} - E_{n_1} = -\frac{1}{8} \frac{e^4 m_e}{\epsilon_0^2 h^2} (\frac{1}{n_2^2} - \frac{1}{n_1^2})
+\end{equation}
+\begin{equation}
+	\Delta E = hf = \frac{hc}{\lambda} = -\frac{1}{8} \frac{e^4 m_e}{\epsilon_0^2 h^2} (\frac{1}{n_2^2} - \frac{1}{n_1^2})
+\end{equation}
+\begin{equation}
+	\frac{1}{\lambda} = (\frac{m e^4}{8 \epsilon_0^2 h^3 c}) (\frac{1}{n_1^2} - \frac{1}{n_2^2}) = R_H (\frac{1}{n_1^2} - \frac{1}{n_2^2})
+\end{equation}
+\qquad
+\textit{Rydberg constant:}
+\begin{equation}
+	R_H = \frac{m e^4}{8 \epsilon_0^2 h^3 c} = 1.097 \times 10^7 m^{-1}
+\end{equation}
+
+\subsection*{Diffraction Grating and Geometric Equivalence}
+
+To determine the wavelengths of the emitted spectral lines, the light is 
+directed through a diffraction grating. Maximum intensity for a wavelength 
+$\lambda$ incident on a grating with constant $g$ occurs when the path 
+difference satisfies:
+
+\begin{equation}
+    g \sin \alpha = m \lambda, \quad m = 0, 1, 2, \dots
+\end{equation}
+
+To link this microscopic angle $\alpha$ to our macroscopic laboratory setup, 
+we apply the Fraunhofer (far-field) approximation. Since the distance to 
+the screen ($d$) is vastly larger than the slit spacing ($g \ll d$), rays 
+from adjacent slits converging at the same spectral line are assumed to be 
+perfectly parallel. 
+
+This parallel ray assumption creates two critical $90^\circ$ relationships 
+that allow us to geometrically map the angle $\alpha$:
+\begin{enumerate}
+    \item The physical grating plane is strictly perpendicular to the central normal axis.
+    \item The microscopic wavefront is strictly perpendicular to the diffracted rays.
+\end{enumerate}
+
+
+
+\vspace{10pt}
+
+\begin{center}
+\textbf{Figure 1: Microscopic View (Grating Plane)} \\
+\vspace{5pt}
+\begin{tikzpicture}[scale=1.05]
+    % Grating Plane
+    \draw[ultra thick] (0, -0.5) -- (0, 2.5);
+    \filldraw (0, 2) circle (1.5pt) node[left] {Slit 1};
+    \filldraw (0, 0) circle (1.5pt) node[left] {Slit 2};
+    
+    % Normal lines
+    \draw[dashed] (0, 2) -- (2, 2);
+    \draw[dashed] (0, 0) -- (2, 0) node[right] {Normal};
+    
+    % Diffracted Rays (at 30 degrees)
+    \draw[->, thick, blue] (0, 2) -- (2.598, 3.5) node[right] {Ray 1}; 
+    \draw[->, thick, blue] (0, 0) -- (2.598, 1.5) node[right] {Ray 2}; 
+    
+    % Wavefront (Perpendicular line for path diff)
+    \draw[thick, red] (0, 2) -- (0.866, 0.5);
+    
+    % Right angle symbol at wavefront intersection
+    \begin{scope}[shift={(0.866, 0.5)}, rotate=30]
+        \draw (0,0) -- (-0.15,0) -- (-0.15,0.15) -- (0,0.15);
+    \end{scope}
+    
+    % Annotations for g and m*lambda
+    \draw[<->] (-0.3, 0) -- (-0.3, 2) node[midway, left] {$g$};
+    \node[red, right] at (0.433, 0.15) {$m\lambda$};
+    
+    % Angle alpha at the normal
+    \draw (1, 0) arc (0:30:1);
+    \node at (1.2, 0.25) {$\alpha$};
+    
+    % Angle alpha carried into the triangle
+    \draw (0, 1.4) arc (-90:-60:0.6);
+    \node at (0.2, 1.1) {$\alpha$};
+\end{tikzpicture}
+\end{center}
+
+\vspace{10pt}
+
+\begin{center}
+\textbf{Figure 2: Macroscopic View (Observation Setup)} \\
+\vspace{5pt}
+\begin{tikzpicture}[scale=1.1]
+    % Grating and Screen Planes
+    \draw[ultra thick] (0, -0.5) -- (0, 2.5) node[above] {Grating};
+    \draw[ultra thick] (4, -0.5) -- (4, 2.5) node[above] {Screen};
+    
+    % Central Normal (Distance d)
+    \draw[dashed, thick] (0, 0) -- (4, 0) node[midway, below] {$d$};
+    
+    % Diffracted Ray (Path to spectral line)
+    \draw[->, thick, blue] (0, 0) -- (4, 2.309); 
+    
+    % Distance l on the screen
+    \draw[<->, thick] (4.2, 0) -- (4.2, 2.309) node[midway, right] {$l$};
+    
+    % Angle alpha
+    \draw (1, 0) arc (0:30:1);
+    \node at (1.2, 0.25) {$\alpha$};
+    
+    % Hypotenuse text
+    \node[above left, rotate=30] at (2.2, 1.25) {$\sqrt{d^2 + l^2}$};
+    
+    % Right angle at screen
+    \draw (3.85, 0) -- (3.85, 0.15) -- (4, 0.15);
+\end{tikzpicture}
+\end{center}
+
+\vspace{10pt}
+
+Since these angles are equivalent, we can equate their sine ratios 
+($\sin\alpha = \frac{m\lambda}{g}$ and $\sin\alpha = \frac{l}{\sqrt{d^2+l^2}}$). 
+This gives the final working equation for the experiment:
+\begin{equation}
+    m\lambda = g\frac{l}{\sqrt{d^2+l^2}}
+\end{equation}
+where $l$ is the spectral line's distance from the central maximum, 
+and $d$ is the perpendicular grating-to-screen distance.
+
+\textbf{Experimental Procedure}
+\begin{enumerate}
+    \item A power supply applies a potential difference across the hydrogen
+    tube, accelerating free electrons through the gas.
+    \item Inelastic collisions transfer energy from these electrons to 
+    hydrogen atoms, exciting atomic electrons to higher levels via absorption.
+    \item The unstable electrons quickly drop back to lower energy levels, 
+    releasing photons (spontaneous emission) to create the visible spectrum.
+    \item The emitted light passes through a diffraction grating ($g=1.671 \mu m$),
+    projecting distinct, symmetrical spectral lines onto a ruler.
+    \item For each first-order ($m=1$) wavelength, the distance between identical
+    lines on both sides of the center is measured as $2l$.
+    \item The perpendicular distance from the grating to the ruler 
+    is measured and recorded as $d$.
+    \item The wavelength ($\lambda$) of each spectral line is calculated 
+    using the derived grating equation.
+    \item Using the known Balmer series quantum numbers ($n_1, n_2$), 
+    the experimental Rydberg constant ($R_{exp}$) is calculated.
+\end{enumerate}
+
+
+
+\section*{Results}
+The central maximum was located at $x_{center} = 0.58$ m, and the 
+grating-to-screen distance was $d = 0.43$ m. The deviation $l$ 
+for each spectral line was calculated as $l = |x - x_{center}|$.
+
+\vspace{10pt}
+\begin{center}
+\textbf{Table 1: Experimental vs. Literature Data} \\
+\vspace{5pt}
+\renewcommand{\arraystretch}{1.3}
+\resizebox{\columnwidth}{!}{% Tabloyu tam sütun genişliğine küçültür
+\begin{tabular}{l c c c c c c}
+\hline
+\textbf{Line} & $n_i$ & $n_f$ & $l$ \textbf{(m)} & $\lambda_{exp}$ \textbf{(nm)} & $\lambda_{lit}$ \textbf{(nm)} & $R_{exp}$ \textbf{($10^7$ m$^{-1}$)} \\
+\hline
+$H_\gamma$ & 5 & 2 & 0.12 & 449.2 & 434.1 & 1.060 \\
+$H_\beta$  & 4 & 2 & 0.15 & 550.4 & 486.1 & 0.969 \\
+$H_\alpha$ & 3 & 2 & 0.16 & 582.7 & 656.3 & 1.235 \\
+\hline
+\multicolumn{6}{r}{\textbf{Average} $R_{exp}$\textbf{:}} & \textbf{1.088} \\
+\multicolumn{6}{r}{\textbf{Literature} $R_{lit}$\textbf{:}} & \textbf{1.097} \\
+\hline
+\end{tabular}%
+}
+\end{center}
+\vspace{10pt}
+
+\noindent \textbf{1. Calculations for $H_\alpha$ ($n_i = 3 \rightarrow n_f = 2$)} \\
+Measured position $x = 0.74$ m.
+\[
+\begin{aligned}
+    \lambda_{\alpha} &= (1.671 \times 10^{-6})\frac{|0.74 - 0.58|}{\sqrt{0.43^2 + |0.74 - 0.58|^2}} \\
+    &\approx 582.7 \mathrm{\ nm}
+\end{aligned}
+\]
+\[
+\begin{aligned}
+    \frac{1}{582.7 \times 10^{-9}} &= R_{exp} \left( \frac{1}{2^2} - \frac{1}{3^2} \right) \\
+    R_{exp} &\approx 1.235 \times 10^{7} \mathrm{\ m}^{-1}
+\end{aligned}
+\]
+
+\vspace{5pt}
+
+\noindent \textbf{2. Calculations for $H_\beta$ ($n_i = 4 \rightarrow n_f = 2$)} \\
+Measured position $x = 0.73$ m.
+\[
+\begin{aligned}
+    \lambda_{\beta} &= (1.671 \times 10^{-6})\frac{|0.73 - 0.58|}{\sqrt{0.43^2 + |0.73 - 0.58|^2}} \\
+    &\approx 550.4 \mathrm{\ nm}
+\end{aligned}
+\]
+\[
+\begin{aligned}
+    \frac{1}{550.4 \times 10^{-9}} &= R_{exp} \left( \frac{1}{2^2} - \frac{1}{4^2} \right) \\
+    R_{exp} &\approx 0.969 \times 10^{7} \mathrm{\ m}^{-1}
+\end{aligned}
+\]
+
+\vspace{5pt}
+
+\noindent \textbf{3. Calculations for $H_\gamma$ ($n_i = 5 \rightarrow n_f = 2$)} \\
+Measured position $x = 0.70$ m.
+\[
+\begin{aligned}
+    \lambda_{\gamma} &= (1.671 \times 10^{-6})\frac{|0.70 - 0.58|}{\sqrt{0.43^2 + |0.70 - 0.58|^2}} \\
+    &\approx 449.2 \mathrm{\ nm}
+\end{aligned}
+\]
+\[
+\begin{aligned}
+    \frac{1}{449.2 \times 10^{-9}} &= R_{exp} \left( \frac{1}{2^2} - \frac{1}{5^2} \right) \\
+    R_{exp} &\approx 1.060 \times 10^{7} \mathrm{\ m}^{-1}
+\end{aligned}
+\]
+
+\section*{Discussion}
+
+\textbf{1. Infinite Mass Correction} \\
+The difference between using the electron's mass and the 
+reduced mass is very small (about $0.05\%$). 
+We can safely ignore this small correction.
+
+\vspace{10pt}
+
+\textbf{2. Lifetime of the Excited State} \\
+An excited electron is very unstable. It stays in the 
+higher energy level for a very short time, usually about 
+$10^{-8}$ seconds. After that, it quickly drops back down 
+and releases a photon.
+
+\vspace{10pt}
+
+\textbf{3. Spontaneous vs. Stimulated Emission} \\
+Spontaneous emission happens naturally by itself. However, 
+if an outside photon hits the excited electron and forces 
+it to drop, it is called stimulated emission. So, it can 
+happen with outside help, but the name of the process changes.
+
+\vspace{10pt}
+
+\textbf{4. Single vs. Multiple Photon Emission} \\
+No, it does not have to be a single photon. The electron 
+can drop directly to the final level (emitting one photon), 
+or it can drop step-by-step. If it drops step-by-step, 
+it emits multiple photons with lower energies.
+\end{multicols}
+
+\end{document}

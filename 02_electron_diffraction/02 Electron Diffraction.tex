@@ -1,0 +1,218 @@
+\documentclass[a4paper,10pt]{report}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.5cm]{geometry} % Reduced margins for less whitespace
+\usepackage{multicol}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{pgfplots}
+\usepackage{palatino}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{listings}
+\usepackage{tikz}
+
+\pgfplotsset{compat=1.18}
+
+\lstset{frame=, basicstyle={\footnotesize\ttfamily}}
+
+\begin{document}
+
+\raggedbottom
+\setstretch{1.05}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Electron Diffraction\par}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{23pt}
+
+% Compact Title Section
+\begin{center}
+{\Large \bfseries Electron Diffraction \par}
+\vspace{3pt}
+{\normalsize Muhammed Emin Duran | 0412220007\par}
+\vspace{4pt}
+\rule{\textwidth}{1pt}
+\end{center}
+
+\vspace{2pt}
+
+\setlength{\columnsep}{20pt}
+\setlength{\columnseprule}{0.5pt}
+
+\begin{multicols}{2}
+
+\section*{Introduction}
+To observe the diffraction of free electron through a polycrystalline graphite layer
+and prove that electrons have wave properties. To calculate the lattice constants $d_1$
+and $d_2$ of graphite.
+
+\section*{Theory and Methods}
+The French Physicist Louis de Broglie proposed that all matter has wave properties.
+According to his hypothesis, any particle with momentum $p$ has a wavelength:
+
+\begin{equation}
+    \lambda = \frac{h}{p} = \frac{h}{mv} \quad h = 6.626 \times 10^{-34} \text{ J s}
+\end{equation}
+
+In 1927, Davisson and Germer performed an experiment to prove the wave nature of electrons.
+In their experiment, they accelerated electrons through a potential difference $V$ and
+directed them to a nickel crystal. The electrons were diffracted by the crystal and the
+diffraction pattern was observed. The wavelength of the electrons can be calculated as:
+
+\begin{equation}
+    \begin{aligned}
+        E_k &= eV = \frac{1}{2}mv^2, \\
+        p &= mv = \sqrt{2meV}, \\
+        \lambda &= \frac{h}{\sqrt{2meV}}.
+    \end{aligned}
+\end{equation}
+
+To observe electron wave phenomena the accelerated electrons are directed through a 
+polycrystalline graphite target. When waves scatter from neighboring atomic planes 
+in the crystal, a path difference is created. According to Bragg`s law, constructive
+interference satisfies:
+\begin{equation}
+    2d\sin\theta = n\lambda \quad n = 1, 2, 3,\dots
+\end{equation}
+where $d$ is the distance between crystal planes, $\theta$ is the scattering angle, and $n$
+is the diffraction order.
+
+\begin{center}
+    \centering
+    \includegraphics[width=0.8\linewidth]{figures/diagrams/bragg_geometry.png}
+    \captionof{figure}{Bragg diffraction}
+    \label{fig:bragg}
+\end{center}
+
+Graphite has hexagonal crystal structure with two distinct lattice planes spacings, given
+as $d_1 = 0.213 \text{ nm}$ and $d_2 = 0.123 \text{ nm}$. The diffracted electrons project
+two concentric luminous rings onto the fluorescent screen located at a distance $L$ fron
+the target.
+
+\begin{center}
+    \centering
+    \includegraphics[width=0.8\linewidth]{figures/diagrams/graphite_planes.png}
+    \captionof{figure}{Graphite crystal structure}
+    \label{fig:graphite}
+\end{center}
+
+Using the geometric relationship $\tan 2\theta = \frac{R}{2L}$ and applying the small 
+angle approximation, the diameter $R$ of a diffraction ring can be expressed in terms
+of the accelerating voltage $V$ and the lattice spacing $d$ (see Figure \ref{fig:diffraction_cone}):
+
+\begin{center}
+    \centering
+    \includegraphics[width=0.7\linewidth]{figures/diagrams/electron_diffraction_cone.png}
+    \captionof{figure}{Diffraction cone geometry}
+    \label{fig:diffraction_cone}
+\end{center}
+
+\begin{equation}
+    \begin{gathered}
+        \tan 2\theta \approx 2\theta \rightarrow 2\theta = \frac{D}{2L}, \\
+        2d\sin \theta = d (2\theta) = \lambda \rightarrow \lambda = d \frac{D}{2L}, \\
+        d \frac{D}{2L} = \frac{h}{\sqrt{2meV}}
+    \end{gathered}
+\end{equation}
+
+\begin{equation}
+    D = \frac{2Lh}{d\sqrt{2meV}}
+\end{equation}
+
+We can rearrange this equation to calculate the experimental lattice constants 
+($d_1$ and $d_2$) using the measured radii ($R_1$ and $R_2$) 
+of the two rings:
+\begin{equation}
+    d_1 = \frac{2Lh}{2R_1\sqrt{2meV}}, \quad d_2 = \frac{2Lh}{2R_2\sqrt{2meV}}
+\end{equation}
+where $L$ is the distance from the target to the screen ($6.75 \text{ cm}$), 
+and $m$ and $e$ are the mass and charge of the electron.
+
+\textbf{Experimental Procedure}
+\begin{enumerate}
+    \item The electron diffraction tube was connected to the high-voltage power supply.
+    \item The heater was turned on to allow the cathode to emit a stable electron beam.
+    \item An initial accelerating voltage ($V$) was applied until a bright central spot and two concentric diffraction rings became clearly visible on the fluorescent screen.
+    \item The radii of the inner ring ($R_1$) and the outer ring ($R_2$) were directly measured at this voltage.
+    \item The accelerating voltage was then increased incrementally across a specific range.
+    \item At each new voltage step, the radii of both the inner and outer rings were measured and recorded.
+    \item The recorded voltage and radius values were tabulated to calculate the experimental lattice constants ($d_{10}$ and $d_{11}$).
+\end{enumerate}
+
+
+\section*{Results}
+
+\noindent \textbf{For $\boldsymbol{V = 3.5 \text{ kV}}$:}
+\begin{align*}
+    d_1 &= \frac{2(0.0675)h}{2(0.0065)\sqrt{2me(3500)}} = 0.215 \text{ nm} \\[8pt]
+    d_2 &= \frac{2(0.0675)h}{2(0.0107)\sqrt{2me(3500)}} = 0.131 \text{ nm}
+\end{align*}
+
+Since the values of $L$, $h$, $m$, and $e$ do not change, they were combined into a single 
+constant value ($C = \frac{Lh}{\sqrt{2me}} \approx 8.284 \times 10^{-11} \text{ m}\cdot\text{V}^{1/2}$) t
+o make the rest of the calculations easier ($d = \frac{C}{r\sqrt{V}}$).
+
+\begin{center}
+    \captionof{table}{Results.}
+    \label{tab:results}
+    \vspace{5pt}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{l c c c c}
+        \hline
+        \textbf{$V$ (kV)} & \textbf{$R_1$ (cm)} & \textbf{$R_2$ (cm)} & \textbf{$d_1$ (nm)} & \textbf{$d_2$ (nm)} \\
+        \hline
+        3.5 & 0.65 & 1.07 & 0.215 & 0.131 \\
+        4.5 & 0.60 & 1.06 & 0.206 & 0.116 \\
+        4.7 & 0.50 & 0.87 & 0.241 & 0.139 \\
+        \hline
+    \end{tabular}
+\end{center}
+
+We plotted a graph of the ring diameter ($D = 2R$) against $1/\sqrt{V}$ to show 
+the linear relationship. Based on the working equation:
+
+\begin{equation}
+    D = \left( \frac{2Lh}{d\sqrt{2me}} \right) \frac{1}{\sqrt{V}}
+\end{equation}
+
+The slope ($m$) of the line equals the term inside the parentheses. We calculated 
+the experimental lattice constants ($d$) directly from these slopes using:
+
+\begin{equation}
+    d = \frac{2Lh}{m_{slope}\sqrt{2me}}
+\end{equation}
+
+\begin{center}
+    \includegraphics[width=0.9\linewidth]{figures/plots/diffraction_graph.png}
+    \captionof{figure}{Plot of diffraction ring diameter ($D$) versus $1/\sqrt{V}$.}
+    \label{fig:diffraction_graph}
+\end{center}
+
+\section*{Conclusion}
+
+We found the lattice constants of graphite ($d_1$ and $d_2$) using electron 
+diffraction. This proves the wave nature of electrons. We analyzed our results 
+using two methods: direct calculation averages and graphical slopes.
+
+\textbf{1. Direct Calculation Method:}
+Averaging the calculated values from Table \ref{tab:results} gave very accurate 
+results compared to the theoretical constants ($d_{1, \text{theo}} = 0.213 \text{ nm}$, 
+$d_{2, \text{theo}} = 0.123 \text{ nm}$):
+\begin{itemize}
+    \item $d_1 = 0.221 \text{ nm}$ (Percentage Error: $\approx 3.8\%$)
+    \item $d_2 = 0.129 \text{ nm}$ (Percentage Error: $\approx 4.9\%$)
+\end{itemize}
+
+\textbf{2. Graphical Method:}
+The plot of $D$ versus $1/\sqrt{V}$ showed the expected linear relationship. 
+However, finding the lattice constants from the graph slopes gave higher errors:
+\begin{itemize}
+    \item $d_1 = 0.163 \text{ nm}$ (Percentage Error: $\approx 23.5\%$)
+    \item $d_2 = 0.144 \text{ nm}$ (Percentage Error: $\approx 17.1\%$)
+\end{itemize}
+
+\end{multicols}
+\end{document}

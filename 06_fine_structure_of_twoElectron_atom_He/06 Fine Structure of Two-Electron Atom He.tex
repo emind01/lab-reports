@@ -1,0 +1,457 @@
+\documentclass[a4paper,10pt]{report}
+\usepackage{graphicx}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.5cm]{geometry}
+\usepackage{multicol}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{pgfplots}
+\usepackage{palatino}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{listings}
+\usepackage{tikz}
+
+\pgfplotsset{compat=1.18}
+\lstset{frame=, basicstyle={\footnotesize\ttfamily}}
+
+\begin{document}
+
+\raggedbottom
+\setstretch{1.05}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Fine Structure of Two-Electron Atom He\par}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{21pt}
+
+\begin{center}
+{\Large \bfseries Fine Structure of Two-Electron Atom He\par}
+\vspace{3pt}
+{\normalsize Muhammed Emin Duran | 0412220007\par}
+\vspace{4pt}
+\rule{\textwidth}{1pt}
+\end{center}
+
+\vspace{2pt}
+
+\setlength{\columnsep}{20pt}
+\setlength{\columnseprule}{0.5pt}
+
+\section*{Introduction}
+The purpose of this experiment is to determine the wavelengths of the
+spectral lines of the two-electron helium atom. The measured lines are
+identified from the helium spectrum and their wavelengths are determined
+using a diffraction grating.
+
+\begin{multicols}{2}
+
+\section*{Theory}
+The simplest many-electron atom is the helium atom. In the ground state, its
+two $s$ electrons exactly fill the innermost shell with principal quantum
+number $n=1$. In the excited state, one electron remains in the first shell
+while the other is excited into a higher shell.
+
+\begin{center}
+\includegraphics[width=\columnwidth]{figures/diagrams/helium_term_scheme.png}
+
+\textbf{Figure 1: Helium term scheme}
+\end{center}
+
+\subsection*{Term-Symbol Notation}
+The state of a two-electron atom is described by the term symbol
+\begin{equation}
+{}^{2S+1}L_J.
+\end{equation}
+The superscript $2S+1$ is the spin multiplicity, where $S$ is the total
+spin quantum number. The letter $L$ represents the total orbital angular
+momentum: $L=0,1,2,\ldots$ are denoted by $S,P,D,\ldots$, respectively.
+The subscript $J$ is the total angular-momentum quantum number.
+
+For example, in the term $2\,{}^{3}S_1$, the leading $2$ identifies the
+principal quantum number of the excited electron, the superscript $3$
+indicates a triplet state, the letter $S$ means $L=0$, and the subscript
+$1$ gives $J=1$.
+
+\medskip
+The helium spectrum has singlet and triplet systems.
+Helium with $S=0$ is called \textit{parahelium}, and its lowest term is
+$1\,{}^{1}S_0$. The superscript $1$ is the singlet multiplicity, and $S$
+denotes $L=0$.
+
+In parahelium, the electron spins are antiparallel and combine to give
+$S=0$, so the net spin magnetic moment is zero.
+
+Triplet helium is called \textit{orthohelium}. Its lowest metastable level is
+$2\,{}^{3}S_1$. The superscript $3$ denotes the triplet multiplicity, and
+$S$ denotes $L=0$. The parallel electron spins give $S=1$. Spin--orbit
+coupling splits triplet terms with $L>0$ into $J=L+1,L,L-1$ levels.
+
+\subsection*{Angular-Momentum Coupling}
+There is a coupling between the angular momenta of the different electrons
+in the same atom.
+
+If the interactions $(\vec{s}_i\cdot\vec{l}_i)$ between the spin and orbital angular momenta
+of the individual electrons $i$ are smaller than the mutual interactions of the
+orbital or spin angular momenta of different electrons, the orbital angular momenta
+$\vec{l}_i$ combine vectorially to a total angular momentum $\vec{L}$, and the spins
+$\vec{s}_i$ combine to a total spin $\vec{S}$. $\vec{L}$ couples with $\vec{S}$ to form
+the total angular momentum $\vec{J}$.
+
+For a two-electron system like the He atom, the total angular momentum is the sum
+of the two electrons' angular momenta:
+\begin{equation}
+   \vec{L} = \vec{l}_1 + \vec{l}_2,
+   \qquad
+   \vec{S} = \vec{s}_1 + \vec{s}_2,
+   \qquad
+   \vec{J} = \vec{L} + \vec{S}.
+\end{equation}
+\begin{center}
+\includegraphics[width=\columnwidth]{figures/diagrams/ls_coupling.png}
+
+\textbf{Figure 2: LS angular-momentum coupling}
+\end{center}
+
+For the magnitude of $\vec{L}$,
+\[
+|\vec{L}|=\sqrt{L(L+1)}\,\hbar.
+\]
+The possible values of $L$ are
+\begin{equation}
+   L = l_1 + l_2,\, l_1 + l_2 -1,\, \ldots,\, |l_1-l_2|.
+\end{equation}
+The values $L=0,1,2,\ldots$ correspond to $S,P,D,\ldots$ terms.
+
+\subsection*{Fine Structure}
+The fine structure cannot be explained by the Coulomb interaction alone.
+It results from spin--orbit coupling, i.e. the interaction between the
+electron's orbital magnetic moment and its spin magnetic moment.
+The coupling of $\vec L$ and $\vec S$ gives the total angular momentum
+$\vec J=\vec L+\vec S$.
+
+For terms with $L\neq0$, spin--orbit interaction shifts the levels according
+to their $J$ values and produces closely spaced fine-structure levels.
+This produces a doublet or multiplet structure of the spectral lines.
+For $S=1$, the possible values are
+\[
+J=L+1,\ L,\ L-1,
+\]
+with only physically allowed, nonnegative values retained. For $L=0$, $J=S$
+and the $^{3}S_1$ term has no fine-structure splitting.
+
+\subsection*{Selection Rules}
+For optical transitions, the following selection rules hold:
+\[
+\begin{aligned}
+\Delta l &= \pm1,\\
+\Delta L &= 0,\pm1,\\
+\Delta S &= 0,\\
+\Delta J &= 0,\pm1.
+\end{aligned}
+\]
+The transition $J=0\rightarrow J=0$ is forbidden.
+
+The total spin is
+\begin{equation}
+   \vec{S} = \vec{s}_1 + \vec{s}_2,
+   \qquad |\vec{S}| = \sqrt{S(S+1)}\hbar
+\end{equation}
+and has the possible values
+\begin{equation}
+   S = \frac12+\frac12 \quad \text{or} \quad
+   S = \frac12-\frac12,
+   \quad \text{i.e.}\quad S=1 \quad \text{or} \quad S=0.
+\end{equation}
+
+The selection rule for optical dipole radiation is $\Delta S=0$.
+This means that combinations between states with different total spins
+are not allowed. Consequently, ordinary transitions between the singlet
+and triplet systems are not observed.
+
+The interaction between $\vec{S}$ and the magnetic field $\vec{B_L}$,
+which arises from the total orbital angular momentum $\vec{L}$,
+results in the total angular momentum $\vec{J}$:
+\begin{equation}
+   \vec{J} = \vec{L} + \vec{S}, \qquad |\vec{J}| = \sqrt{J(J+1)}\hbar
+\end{equation}
+For the quantum number $J$, the following values are possible:
+\begin{equation}
+   S=0:\ J=L,
+   \qquad
+   S=1:\ J=L+1,L,L-1.
+\end{equation}
+Negative values are not allowed. In particular, for $L=0$ this gives only
+$J=1$; hence a $^{3}S$ term is not fine-structure split by spin--orbit
+coupling.
+
+\subsection*{Lowest-Term Configurations}
+For both electrons in the $1s$ state, the quantum numbers are
+\begin{equation}
+   n_1 = n_2 = 1, l_1 = l_2 = 0, s_1 = s_2 = 1/2
+\end{equation}
+The total quantum numbers are
+\begin{equation}
+   L = 0,\ S = 0\ \text{for}\ m_{s_1}=-m_{s_2},\ J = 0,
+\end{equation}
+which corresponds to the singlet ground state ${}^{1}S_0$, or
+\begin{equation}
+   L = 0,\ S = 1\ \text{for}\ m_{s_1}=m_{s_2},\ J = 1,
+\end{equation}
+which would correspond to ${}^{3}S_1$. However, both electrons cannot occupy
+the same $1s$ orbital with parallel spins, so the normal helium ground state
+is ${}^{1}S_0$.
+
+When one electron remains in the shell with $n=1$ and the other is excited to $n=2$,
+the electron configuration is $1s2s$. The quantum numbers are
+\begin{equation}
+   n_1 = 1, n_2 = 2, l_1 = l_2 = 0, s_1 = s_2 = 1/2
+\end{equation}
+The total quantum numbers are
+\begin{equation}
+\begin{aligned}
+   &L=0,\ S=0\ \text{for}\ m_{s_1}=-m_{s_2},\ J=0,\\
+   &L=0,\ S=1\ \text{for}\ m_{s_1}=m_{s_2},\ J=1.
+\end{aligned}
+\end{equation}
+These correspond to $1s2s\,{}^{1}S_0$ and $1s2s\,{}^{3}S_1$, respectively.
+
+The spectrum of parahelium lies mostly in the ultraviolet, whereas that of
+orthohelium lies in the infrared and visible regions. Transitions between
+the singlet and triplet systems are not observed.
+
+\subsection*{Helium Spectral Transitions}
+The term diagram in Figure 1 shows the allowed helium transitions. Each
+observed spectral color corresponds to emission between an excited level and
+a lower level. The measured lines are identified by comparing their wavelengths
+with the term table and by checking the selection rules
+$\Delta S=0$, $\Delta L=0,\pm1$, and $\Delta J=0,\pm1$, with
+$J=0\rightarrow J=0$ forbidden. Thus, the assignments are based on the term
+scheme and measured wavelengths, not on color alone.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{>{\centering\arraybackslash}p{1.4cm}
+                >{\centering\arraybackslash}p{1.5cm}
+                >{\centering\arraybackslash}p{3.8cm}}
+\hline
+\textbf{Color} & \textbf{$\lambda$ (nm)} & \textbf{Transition} \\
+\hline
+Red & 667.8 & $3\,{}^{1}D\rightarrow2\,{}^{1}P$ \\
+Yellow & 587.6 & $3\,{}^{3}D\rightarrow2\,{}^{3}P$ \\
+Green & 504.8 & $4\,{}^{1}S\rightarrow2\,{}^{1}P$ \\
+Blue & 447.1 & $4\,{}^{3}D\rightarrow2\,{}^{3}P$ \\
+Purple & 388.9 & $3\,{}^{3}P\rightarrow2\,{}^{3}S$ \\
+\hline
+\end{tabular}
+\par
+\textbf{Table 1: Reference helium lines}
+\end{center}
+
+\subsection*{Diffraction-Grating Principle}
+If light of wavelength $\lambda$ falls on a diffraction grating with spacing
+$d$, it is diffracted into maxima at diffraction angles $\theta$. A maximum
+of order $m$ is obtained when the path difference equals an integer multiple
+of the wavelength:
+\begin{equation}
+m\lambda=d\sin\theta,
+\qquad m=0,1,2,\ldots
+\end{equation}
+Here $m$ is the diffraction order, $d$ is the grating spacing, and $\theta$
+is the diffraction angle. We measured only the first diffraction order,
+$m=1$. The laboratory manual gives $d=1684\,\text{nm}$.
+
+\subsection*{Angle Calculation}
+The zero-order angle $\theta_0$ is measured with the telescope on the central
+maximum. The measured left and right angles are corrected using absolute
+differences from $\theta_0$:
+\begin{equation}
+\theta_{\mathrm{left,c}}=\left|\theta_{\mathrm{left}}-\theta_0\right|,
+\qquad
+\theta_{\mathrm{right,c}}=\left|\theta_{\mathrm{right}}-\theta_0\right|.
+\end{equation}
+The average diffraction angle is
+\begin{equation}
+\theta_{\mathrm{ave}}
+=
+\frac{\theta_{\mathrm{left,c}}+\theta_{\mathrm{right,c}}}{2}.
+\end{equation}
+For each spectral line, $\theta_{\mathrm{ave}}$ is substituted into
+\[
+\lambda=d\sin\theta_{\mathrm{ave}}
+\]
+because the measurement was made in the first diffraction order, $m=1$.
+
+\section*{Experimental Method}
+The helium discharge lamp was switched on and aligned so that its collimated
+light passed through the spectrometer slit. The lamp and spectrometer were
+positioned without altering the slit width and without moving the lamp during
+the measurements.
+
+The diffraction grating was mounted perpendicular to the optical axis and
+adjusted to remain fixed for all readings. The central zero-order position
+was read once at $\theta_0=110.0^\circ$. The spectrometer was then rotated
+to observe the spectral lines on both sides of the central maximum.
+
+For each red, yellow, green, blue, and purple line, the angular position was
+recorded on the left and right for the first diffraction order, $m=1$. The
+left and right angles were corrected using $\theta_0$, and the average angle
+was calculated according to the equations in the Theory section. The
+wavelength of each line was then found from
+$\lambda=d\sin\theta_{\mathrm{ave}}$.
+
+\end{multicols}
+
+\section*{Results}
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{
+@{\extracolsep{\fill}}
+c c c c c c c c c
+@{}}
+\hline
+\textbf{Color}
+& \textbf{$\theta_0$}
+& \textbf{$\theta_{\mathrm{left}}$}
+& \textbf{$\theta_{\mathrm{left}}-\theta_0$ (signed)}
+& \textbf{$\theta_{\mathrm{right}}$}
+& \textbf{$\theta_{\mathrm{right}}-\theta_0$ (signed)}
+& \textbf{$\theta_{\mathrm{ave}}$}
+& \textbf{$\sin\theta_{\mathrm{ave}}$}
+& \textbf{$\lambda_{\mathrm{calc}}$ (nm)} \\
+\hline
+Red & $110.0^\circ$ & $88.0^\circ$ & $-22.0^\circ$ & $139.9^\circ$
+& $29.9^\circ$ & $25.95^\circ$ & $0.437587$ & $736.9$ \\
+Yellow & $110.0^\circ$ & $90.4^\circ$ & $-19.6^\circ$ & $136.8^\circ$
+& $26.8^\circ$ & $23.20^\circ$ & $0.393942$ & $663.4$ \\
+Green & $110.0^\circ$ & $92.3^\circ$ & $-17.7^\circ$ & $132.8^\circ$
+& $22.8^\circ$ & $20.25^\circ$ & $0.346117$ & $582.9$ \\
+Blue & $110.0^\circ$ & $95.5^\circ$ & $-14.5^\circ$ & $130.7^\circ$
+& $20.7^\circ$ & $17.60^\circ$ & $0.302370$ & $509.2$ \\
+Purple & $110.0^\circ$ & $97.6^\circ$ & $-12.4^\circ$ & $128.6^\circ$
+& $18.6^\circ$ & $15.50^\circ$ & $0.267238$ & $450.0$ \\
+\hline
+\end{tabular*}
+\par
+\textbf{Table 2: First-order measurements}
+\end{center}
+
+Table 2 contains the goniometer readings and calculated first-order values.
+Each corrected angle is found by subtracting $\theta_0$ from the left or right
+reading. The average angle is calculated from the magnitudes of these offsets,
+and the wavelength is found using $d=1684\,\text{nm}$ and $m=1$.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{0.92\textwidth}{
+@{\extracolsep{\fill}}
+c c c c c c c
+@{}}
+\hline
+\textbf{Color}
+& \textbf{Transition}
+& \textbf{$\theta_{\mathrm{ave}}$}
+& \textbf{$\lambda_{\mathrm{ref}}$ (nm)}
+& \textbf{$\lambda_{\mathrm{calc}}$ (nm)}
+& \textbf{$d_i$ (nm)}
+& \textbf{Relative error (\%)} \\
+\hline
+Red & $3\,{}^{1}D\rightarrow2\,{}^{1}P$ & $25.95^\circ$ & 667.8 & 736.9 & 1526.1 & 10.35 \\
+Yellow & $3\,{}^{3}D\rightarrow2\,{}^{3}P$ & $23.20^\circ$ & 587.6 & 663.4 & 1491.6 & 12.90 \\
+Green & $4\,{}^{1}S\rightarrow2\,{}^{1}P$ & $20.25^\circ$ & 504.8 & 582.9 & 1458.5 & 15.47 \\
+Blue & $4\,{}^{3}D\rightarrow2\,{}^{3}P$ & $17.60^\circ$ & 447.1 & 509.2 & 1478.7 & 13.89 \\
+Purple & $3\,{}^{3}P\rightarrow2\,{}^{3}S$ & $15.50^\circ$ & 388.9 & 450.0 & 1455.3 & 15.72 \\
+\hline
+\end{tabular*}
+\par
+\textbf{Table 3: Wavelength and grating-spacing results}
+\end{center}
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{l c c}
+\hline
+\textbf{Estimate} & \textbf{Value} & \textbf{Difference from $1684$ nm} \\
+\hline
+Manual grating spacing & $1684.0$ nm & -- \\
+Mean of $d_i$ & $1482.0$ nm & $11.99\%$ \\
+Zero-intercept fit & $1489.8$ nm & $11.53\%$ \\
+\hline
+\end{tabular}
+\par
+\textbf{Table 4: Grating-spacing comparison}
+\end{center}
+
+For each line, the effective grating spacing is checked using the laboratory
+reference wavelength:
+\[
+d_i=\frac{\lambda_{\mathrm{ref}}}{\sin\theta_{\mathrm{ave}}}.
+\]
+The $d_i$ values are diagnostic checks, not replacements for the manual
+grating spacing. Open markers show the reference wavelengths, while crosses
+show the experimental wavelengths calculated with
+$d=1684\,\text{nm}$.
+
+\begin{center}
+\includegraphics[width=0.72\textwidth]{figures/plots/calibration_curve.png}
+\par
+\textbf{Figure 3: Calibration plot}
+\end{center}
+
+\begin{multicols}{2}
+
+\section*{Discussion}
+
+Using the first diffraction order and $d=1684.0\,\text{nm}$, we found
+wavelengths between $450.0$ and $736.9\,\text{nm}$. The experimental values
+are higher than the reference wavelengths for all five lines. This result
+shows that there was probably a systematic error in the angle measurements
+or in the spectrometer alignment.
+
+The term scheme and selection rules were used to identify the observed lines.
+The assigned transitions are $3\,{}^{1}D\rightarrow2\,{}^{1}P$ for red,
+$3\,{}^{3}D\rightarrow2\,{}^{3}P$ for yellow,
+$4\,{}^{1}S\rightarrow2\,{}^{1}P$ for green,
+$4\,{}^{3}D\rightarrow2\,{}^{3}P$ for blue, and
+$3\,{}^{3}P\rightarrow2\,{}^{3}S$ for purple.
+
+The term scheme shows singlet and triplet systems. A change between these
+systems is not allowed by the normal selection rule $\Delta S=0$. In the
+triplet states, spin--orbit interaction produces fine structure. It splits
+terms with $L>0$ into levels with different $J$, while $S$ terms with $L=0$
+do not have this splitting. The grating resolution was not enough to observe
+each fine-structure component separately.
+
+The plot shows the reference wavelengths and the wavelengths calculated from
+the measured angles. It also shows the manual grating line and the fitted line
+through the origin. The fit gives $d_{\mathrm{fit}}=1489.8\,\text{nm}$ and is
+appropriate because the grating equation $\lambda=d\sin\theta$ does not contain
+an intercept.
+
+The midpoint of every left/right pair is shifted from
+$\theta_0=110.0^\circ$. The midpoints are approximately $113.95^\circ$,
+$113.60^\circ$, $112.55^\circ$, $113.10^\circ$, and $113.10^\circ$. This
+shows that the zero-angle position or grating alignment may have been
+incorrect. It may also be affected by reading or rounding errors.
+
+\section*{Conclusion}
+The helium spectrum was studied using the first diffraction order. The
+calculated wavelengths were between $450.0$ and $736.9\,\text{nm}$. The mean
+grating spacing was $1482.0\,\text{nm}$, and the zero-intercept fit gave
+$1489.8\,\text{nm}$, both lower than the manual value of $1684.0\,\text{nm}$.
+
+The difference is probably due to systematic angle or alignment errors.
+No second-order readings were available, so the cross-order check could not
+be performed.
+
+\end{multicols}
+
+\end{document}
