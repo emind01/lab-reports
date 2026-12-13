@@ -1,0 +1,202 @@
+\documentclass[a4paper,10pt]{report}
+\usepackage{graphicx}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.5cm]{geometry} % Reduced margins for less whitespace
+\usepackage{multicol}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{pgfplots}
+\usepackage{palatino}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{listings}
+\usepackage{tikz}
+
+\pgfplotsset{compat=1.18}
+
+\lstset{frame=, basicstyle={\footnotesize\ttfamily}}
+
+\usepackage{booktabs}
+\renewcommand{\thefigure}{\arabic{figure}}
+\renewcommand{\thetable}{\arabic{table}}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\begin{document}
+\raggedcolumns
+\raggedbottom
+\setstretch{1.05}
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\belowdisplayshortskip}{3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Characteristic X-Rays of Copper\par}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+
+% Compact Title Section
+\begin{center}
+{\Large \bfseries Characteristic X-Rays of Copper\par}
+\vspace{3pt}
+{\normalsize Muhammed Emin Duran | 0412220007\par}
+\vspace{4pt}
+\rule{\textwidth}{1pt}
+\end{center}
+
+\vspace{2pt}
+
+\setlength{\columnsep}{20pt}
+\setlength{\columnseprule}{0.5pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}\setlength{\multicolsep}{5pt}
+\section*{Introduction}
+The purpose of this experiment is to identify the characteristic X-ray lines of copper and determine their wavelengths and energies using Bragg's law. A second aim is to compare the energies found from two diffraction orders with the energy differences between the electron shells of copper.
+
+\begin{multicols}{2}
+\section*{Theory}
+\subsection*{X-rays from copper}
+In an X-ray tube, a voltage $U$ accelerates electrons towards a copper anode. Each electron gains a kinetic energy of $eU$, where $e$ is the magnitude of the electron charge.
+
+As the electrons slow down near the copper nuclei, they give off X-rays. An electron can lose different amounts of energy in each interaction. This produces a continuous range of photon energies called the bremsstrahlung spectrum.
+
+If an electron gives all its kinetic energy to one photon, the photon has the highest possible energy,
+\[
+ E_{\max}=eU=\frac{hc}{\lambda_{\min}}.
+\]
+Here $h$ is Planck's constant and $c$ is the speed of light. Raising the tube voltage allows the continuous spectrum to reach shorter wavelengths.
+
+\subsection*{The two copper lines}
+Sharp peaks also appear on the continuous spectrum. An incoming electron can knock an electron out of the innermost shell, called the $K$ shell. When an electron from a higher shell fills the gap, the atom emits a photon. Its energy equals the difference between the two levels,
+\[
+ E_\gamma=E_{\rm initial}-E_{\rm final}.
+\]
+Each element has its own energy levels. This is why the peak energies depend on the anode material.
+
+{\centering
+\begin{tikzpicture}[>=stealth,thick]
+\foreach \y/\name in {0/K,1.85/L,2.7/M}{
+\draw (0,\y)--(5.3,\y) node[right] {$\name$};}
+\draw[->,very thick] (1.35,1.85)--node[left] {$K_\alpha$}(1.35,0);
+\draw[->,very thick] (3.9,2.7)--node[right,pos=.6] {$K_\beta$}(3.9,0);
+\draw[->] (-.45,0)--(-.45,2.95) node[midway,above,sloped]{\small Energy};
+\end{tikzpicture}\par
+\refstepcounter{figure}\label{fig:levels}
+\textbf{Figure \thefigure.} Copper transitions (not to scale).\par}
+
+Figure~\ref{fig:levels} shows the two transitions. An electron moving from $L$ to $K$ gives the $K_\alpha$ line. The drop from $M$ to $K$ is larger, so the $K_\beta$ photon has more energy. Since $E=hc/\lambda$, it also has a shorter wavelength.
+
+\columnbreak
+\subsection*{Bragg's law}
+A crystal separates X-rays of different wavelengths. Consider two rays reflected from neighbouring crystal planes a distance $d$ apart. The ray that reaches the lower plane travels an extra distance $d\sin\theta$ on the way in and again on the way out. Here $\theta$ is the angle between the beam and the planes.
+
+The reflected waves add up when this extra distance is a whole number of wavelengths. This gives Bragg's law,
+\[
+ 2d\sin\theta=n\lambda,
+\]
+where $n$ is the diffraction order. Solving for $\lambda$ and using $E=hc/\lambda$ gives
+\begin{equation}
+ \lambda=\frac{2d\sin\theta}{n},\qquad
+ E=\frac{nhc}{2d\sin\theta}.
+\end{equation}
+
+\subsection*{First and second orders}
+For a given crystal and order, a shorter wavelength gives a smaller angle. We therefore expect the $K_\beta$ peak to appear before the $K_\alpha$ peak as the angle increases.
+
+The same line can appear more than once. For first and second order, Bragg's law gives
+\[
+ 2d\sin\theta^{(1)}=\lambda,\qquad
+ 2d\sin\theta^{(2)}=2\lambda.
+\]
+Thus the sine of the angle doubles. The photon energy stays the same. This gives us two ways to find the energy of each line.
+
+\section*{Experimental Method}
+The instructor explained the setup and gave us the peak angles. The following steps are from the lab manual.
+
+\begin{enumerate}[itemsep=3pt]
+\item Set the copper X-ray tube to 35 kV and 1 mA. Use a 1 mm aperture and mount the lithium fluoride (LiF) crystal.
+\item Set the detector angle to $2\theta$ so that it follows the reflected beam as the crystal turns.
+\item Change the crystal angle from $3^\circ$ to $55^\circ$ in $0.1^\circ$ steps. Count for 2 s at each angle.
+\item Plot the count rate against the crystal angle. Read the positions of the peaks in both orders.
+\item Repeat with a potassium bromide (KBr) crystal and a 2 mm aperture. Extend the scan to $75^\circ$.
+\end{enumerate}
+\end{multicols}
+
+\newpage
+\section*{Results}
+\subsection*{Identifying the peaks and the crystal}
+The data sheet lists two angles for each order. We assigned the smaller angle to $K_\beta$ and the larger one to $K_\alpha$. The sheet does not name the crystal, so we checked which crystal gives angles closer to the four readings.
+
+The manual gives $8.905\,\mathrm{keV}$ for $K_\beta$ and $8.038\,\mathrm{keV}$ for $K_\alpha$. It uses the average of the two closely spaced $K_\alpha$ lines. We used these energies only as reference values. With $hc=1239.842\,\mathrm{keV\,pm}$, we calculated the expected angles from
+\[
+ \theta=\sin^{-1}\left(\frac{nhc}{2dE}\right),\qquad
+ d_{\rm LiF}=201.4\,\mathrm{pm},\qquad d_{\rm KBr}=329.0\,\mathrm{pm}.
+\]
+{\centering
+\refstepcounter{table}\label{tab:angles}
+\textbf{Table \thetable.} Given and expected peak angles.\par
+\smallskip
+\begin{tabular}{ccrrr}
+\toprule
+Order & Line & Given angle ($^\circ$) & LiF prediction ($^\circ$) & KBr prediction ($^\circ$)\\
+\midrule
+\csname @@input\endcsname tables/angles.tex
+\bottomrule
+\end{tabular}\par}
+
+All four angles in Table~\ref{tab:angles} are within $0.23^\circ$ of the LiF predictions. For example, the first $K_\beta$ angle was $20^\circ$, close to $20.22^\circ$ for LiF. The expected angle for KBr was only $12.22^\circ$. We therefore used the LiF spacing for the calculations.
+
+\subsection*{Wavelengths and energies}
+For the first $K_\beta$ peak, we used $n=1$ and $\theta=20^\circ$ in Eq.~(1).
+\[
+ \lambda=\frac{2(201.4\,\mathrm{pm})\sin20^\circ}{1}=137.77\,\mathrm{pm},\qquad
+ E=\frac{1239.842\,\mathrm{keV\,pm}}{137.77\,\mathrm{pm}}\simeq9.00\,\mathrm{keV}.
+\]
+For the second $K_\beta$ peak, the angle was $43.5^\circ$. This time we divided by two because the peak was in the second order.
+\[
+ \lambda=\frac{2(201.4\,\mathrm{pm})\sin43.5^\circ}{2}=138.63\,\mathrm{pm},\qquad
+ E\simeq8.94\,\mathrm{keV}.
+\]
+For $K_\alpha$ we found $152.84\,\mathrm{pm}$ in the first order and $153.83\,\mathrm{pm}$ in the second. Both wavelengths were longer than those of $K_\beta$.
+
+{\centering
+\refstepcounter{table}\label{tab:copper}
+\textbf{Table \thetable.} Peak angles and energies of the copper lines.\par
+\smallskip
+\begin{tabular}{lrrrrrrr}
+\toprule
+& \multicolumn{2}{c}{First order} & \multicolumn{2}{c}{Second order} & \multicolumn{2}{c}{Energy (keV)} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Line & Angle ($^\circ$) & Energy (keV) & Angle ($^\circ$) & Energy (keV) & Mean & Manual & Error (\%)\\
+\midrule
+\csname @@input\endcsname tables/copper.tex
+\bottomrule
+\end{tabular}\par}
+
+\subsection*{Comparison with the manual}
+We averaged the two energies for each line before rounding. For example, the mean energy of $K_\alpha$ was
+\[
+ \overline E_\alpha=\frac{8.112+8.060}{2}\,\mathrm{keV}=8.086\,\mathrm{keV},\qquad
+ \text{Percentage error}=\frac{|8.086-8.038|}{8.038}\times100\%\simeq0.60\%.
+\]
+Table~\ref{tab:copper} gives the results for both lines. The sheet contained no count rates or separate KBr readings, so we could not draw the spectrum or compare two measured spectra.
+
+\begin{multicols}{2}
+\section*{Discussion}
+All four angles were slightly below the expected LiF angles. Since $E$ increases as $\theta$ decreases for a given order, this explains why the energies came out a little high. The second-order energies were slightly lower than the first-order values and closer to the values in the manual.
+\columnbreak
+\section*{Conclusion}
+Using the LiF spacing, we found mean energies of $8.086\,\mathrm{keV}$ for $K_\alpha$ and $8.971\,\mathrm{keV}$ for $K_\beta$. These were $0.60\%$ and $0.75\%$ above the manual values, respectively.
+\end{multicols}
+{\small
+\setlength{\parskip}{0pt}
+\textbf{References}\par
+1. \textit{Atomic Physics Laboratory Manual}, 2023.\par
+2. H. Haken and H. C. Wolf, \textit{The Physics of Atoms and Quanta}, Springer.\par
+3. PHYWE, \textit{Characteristic X-Rays of Copper}, P2540105.\par
+}
+\end{document}
