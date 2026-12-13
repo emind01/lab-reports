@@ -1,9 +1,9 @@
 .private/
-/references/The Physics of Atoms and Quanta*.pdf
-/REPORT_STYLE.md
+/Atomic and Molecular Physics Lab/references/The Physics of Atoms and Quanta*.pdf
+/Atomic and Molecular Physics Lab/REPORT_STYLE.md
 
 # Generated files
-/0[1-8]_*/build/
+/Atomic and Molecular Physics Lab/[01][0-9]_*/build/
 *.aux
 *.fdb_latexmk
 *.fls
