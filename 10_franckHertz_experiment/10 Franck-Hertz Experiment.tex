@@ -1,0 +1,234 @@
+\documentclass[a4paper,10pt]{report}
+\usepackage[margin=1.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage{palatino}
+\usepackage{setspace}
+
+\renewcommand{\thefigure}{\arabic{figure}}
+\renewcommand{\thetable}{\arabic{table}}
+
+\begin{document}
+
+\raggedbottom
+\setstretch{1.05}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Franck--Hertz Experiment}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{21pt}
+
+\begin{center}
+{\Large\bfseries Franck--Hertz Experiment\par}
+\vspace{3pt}
+{\normalsize Muhammed Emin Duran | 0412220007\par}
+\vspace{4pt}
+\rule{\textwidth}{1pt}
+\end{center}
+
+\section*{Introduction}
+The purpose of this experiment is to show that mercury has discrete energy
+levels and to find the excitation energy from the Franck--Hertz curve.
+We measure the collector current $I_A$, called anode current in the manual,
+at different accelerating voltages $U_1$. We use the spacing between
+successive current minima to find the excitation energy and calculate the
+wavelength of the emitted photon.
+
+\setlength{\columnsep}{20pt}
+\setlength{\columnseprule}{0.5pt}
+\begin{multicols}{2}
+
+\section*{Theory}
+
+\subsection*{Excitation by Electron Collisions}
+A mercury atom needs a fixed amount of energy to go from the ground state
+to a given excited state. This amount is the excitation energy
+$E_{\mathrm{exc}}$. It is the difference between the excited-state energy
+$E_{\mathrm{e}}$ and the ground-state energy $E_{\mathrm{g}}$.
+\begin{equation}
+    E_{\mathrm{exc}} = E_{\mathrm{e}} - E_{\mathrm{g}}.
+\end{equation}
+An electron can give this energy to the atom in an inelastic collision,
+as Haken and Wolf describe in \textit{The Physics of Atoms and Quanta},
+Sect.~8.8.
+
+The heated cathode releases electrons into the mercury vapour. The electric
+field accelerates them towards the grid, which the manual calls the
+perforated anode. An electron gains kinetic energy $eU$ when it moves
+through a potential rise $U$. Here $e$ is the magnitude of the electron
+charge. If the electron starts with negligible kinetic energy and loses
+none in collisions, its kinetic energy $K$ is
+\begin{equation}
+    K = \tfrac{1}{2}m_{\mathrm{e}}v^2 = eU,
+\end{equation}
+where $m_{\mathrm{e}}$ and $v$ are the electron mass and speed.
+
+In an elastic collision with a mercury atom, the electron loses very
+little kinetic energy because the atom is much heavier. In an inelastic
+collision, the electron loses the energy that the atom gains. If we
+neglect the recoil of the atom, conservation of energy gives
+\begin{equation}
+    K_{\mathrm{before}} =
+    K_{\mathrm{after}} + E_{\mathrm{exc}}.
+\end{equation}
+The electron can excite the atom once its kinetic energy reaches the
+excitation energy.
+
+\subsection*{Current Minima and Excitation Energy}
+The collector is at a lower potential than the grid. After passing
+through the grid, electrons need enough kinetic energy in the direction
+of the collector to overcome the braking voltage. At first, more
+electrons reach the collector as $U_1$ increases. Once electrons have
+enough energy to excite mercury near the grid, many reach the grid
+with too little energy to overcome the braking voltage. The current
+then drops. At a higher $U_1$, electrons can gain enough energy between
+the collision and the grid to reach the collector, so the current
+rises again. At an even higher voltage, one electron can excite two
+atoms in successive collisions. The pattern repeats as the voltage
+allows more excitations.
+
+Each additional excitation requires an energy gain of approximately
+$E_{\mathrm{exc}}$. Let $U_{1,n}$ be the applied voltage at the $n$th
+observed minimum. We write the position of each minimum as
+$U_{1,n} \simeq U_0 + nE_{\mathrm{exc}}/e$. The constant $U_0$ accounts
+for shifts such as the contact potential, which comes from the difference
+in work function between the electrodes. Subtracting successive readings
+gives
+\begin{equation}
+    \Delta U_n = U_{1,n+1} - U_{1,n}
+        \simeq \frac{E_{\mathrm{exc}}}{e}.
+\end{equation}
+The constant offset cancels. For $N$ consecutive minima, the working
+equation is
+\begin{equation}
+    E_{\mathrm{exc}} \simeq e\,\overline{\Delta U},
+    \qquad
+    \overline{\Delta U} =
+        \frac{1}{N-1}\sum_{n=1}^{N-1}\Delta U_n.
+    \label{eq:excitation}
+\end{equation}
+The mean spacing in volts gives the numerical value of the excitation
+energy in electronvolts.
+
+\subsection*{Wavelength of the Emitted Photon}
+When the excited atom returns directly to the ground state, conservation
+of energy gives $E_{\mathrm{exc}} = hf$, where $h$ is Planck's constant
+and $f$ is the photon frequency. Using $c=\lambda f$, where $c$ is the
+speed of light in vacuum, the wavelength is
+\begin{equation}
+    \lambda = \frac{hc}{E_{\mathrm{exc}}}.
+    \label{eq:wavelength}
+\end{equation}
+Haken and Wolf give a wavelength of $253.7\,\mathrm{nm}$ for the
+corresponding mercury line in the ultraviolet.
+
+\section*{Experimental Method}
+The steps and settings below come from the \textit{Franck--Hertz
+Experiment} laboratory manual.
+
+\begin{enumerate}
+    \item Connect the mercury tube and oven to the control unit.
+    Connect the control unit to the computer.
+    \item Switch on the control unit and select Cobra PC mode.
+    Open the measurement program and select the Cobra3 Franck--Hertz
+    tester.
+    \item Enter the measurement settings from Fig.~6 of the manual.
+    Allow the oven to reach its nominal temperature of
+    $175\,{}^{\circ}\mathrm{C}$.
+    \item Vary the accelerating voltage $U_1$ and record the collector
+    current $I_A$ at each voltage.
+    \item Plot $I_A$ against $U_1$. Record the voltage and current at
+    each identifiable maximum and minimum.
+    \item Use the spacing between successive minima in
+    Eq.~\eqref{eq:excitation} to calculate the excitation energy.
+    Use Eq.~\eqref{eq:wavelength} to find the wavelength and identify
+    its spectral region.
+\end{enumerate}
+
+\end{multicols}
+
+\section*{Results}
+
+The data contain 2457 current readings between $0.02$ and $59.99\,\mathrm{V}$.
+Figure~\ref{fig:fh-curve} shows the full curve and the maxima and minima
+we used to find the spacings. We found each maximum or minimum by taking
+the highest or lowest reading within $0.7\,\mathrm{V}$ of its approximate
+position. If several readings gave the same extreme current, we averaged
+their voltages. Above about $55\,\mathrm{V}$, the maxima flatten near
+$50\,\mathrm{nA}$, so it is hard to assign a voltage to each maximum.
+We used the earlier part of the curve for the spacing calculation.
+
+\begin{center}
+    \includegraphics[width=0.95\textwidth]{figures/plots/franck_hertz_curve.pdf}
+    \par\smallskip
+    \refstepcounter{figure}\label{fig:fh-curve}
+    \textbf{Figure \thefigure.} Current versus voltage.
+\end{center}
+
+\begin{center}
+    \refstepcounter{table}\label{tab:fh-extrema}
+    \textbf{Table \thetable.} Current maxima and minima.
+    \par\smallskip
+    \begin{tabular}{c rr rr r}
+        \toprule
+        & \multicolumn{2}{c}{Maximum} & \multicolumn{3}{c}{Minimum} \\
+        \cmidrule(lr){2-3}\cmidrule(lr){4-6}
+        Pair & Voltage (V) & Current (nA) & Voltage (V) & Current (nA)
+             & Gap (V) \\
+        \midrule
+        \input{tables/franck_hertz_extrema.tex}
+    \end{tabular}
+\end{center}
+
+\begin{multicols}{2}
+The gap in Table~\ref{tab:fh-extrema} is the voltage difference to the
+next minimum. For the first two minima,
+$\Delta U_1=(18.76-13.74)\,\mathrm{V}=5.02\,\mathrm{V}$.
+We used the unrounded voltages to find a mean spacing of
+$4.919\,\mathrm{V}$ for the eight gaps. Their sample standard deviation,
+which shows the spread of the spacings, is $0.142\,\mathrm{V}$.
+From Eq.~\eqref{eq:excitation}, we get
+$E_{\mathrm{exc}}\simeq4.92\,\mathrm{eV}$. We also checked the result
+using the mean spacing of the maxima and obtained $4.83\,\mathrm{eV}$.
+
+Using the excitation energy from the minima in
+Eq.~\eqref{eq:wavelength} gives the ultraviolet wavelength
+\[
+    \lambda \simeq
+    \frac{1239.84\,\mathrm{eV}\,\mathrm{nm}}{4.919\,\mathrm{eV}}
+    = 252\,\mathrm{nm}.
+\]
+
+\section*{Discussion}
+We found $4.92\,\mathrm{eV}$ from the current minima, about
+$0.02\,\mathrm{eV}$ above the manual's value of $4.9\,\mathrm{eV}$.
+Our wavelength of $252\,\mathrm{nm}$ is about $2\,\mathrm{nm}$ shorter
+than the mercury line at $253.7\,\mathrm{nm}$ given by Haken and Wolf.
+This agrees with Eq.~\eqref{eq:wavelength}, since a higher excitation
+energy gives a shorter wavelength.
+
+The estimate from the maxima was $4.83\,\mathrm{eV}$, about
+$0.09\,\mathrm{eV}$ below the result from the minima. The mean spacing
+therefore depends on which points we use. At several maxima and minima,
+neighbouring voltages gave the same current, so the positions were
+harder to locate. Above about $55\,\mathrm{V}$, the maxima flattened
+near $50\,\mathrm{nA}$, which limited the range we could use for the
+comparison.
+
+\section*{Conclusion}
+From the spacing between successive current minima, we found a mercury
+excitation energy of $4.92\,\mathrm{eV}$ and an ultraviolet wavelength
+of $252\,\mathrm{nm}$. These are close to the manual's value of
+$4.9\,\mathrm{eV}$ and the textbook's value of $253.7\,\mathrm{nm}$.
+We could only check the spacing over part of the voltage range because
+the maxima flattened at higher voltages.
+
+\end{multicols}
+
+\end{document}
