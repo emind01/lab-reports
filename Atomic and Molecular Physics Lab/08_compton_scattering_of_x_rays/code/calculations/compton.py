@@ -24,6 +24,10 @@ s = t*np.sqrt(1/np.array([n4,n5])+1/n3)
 diff = t[0]-t[1]
 sd = 100*np.sqrt(n4+n5+(n4-n5)**2/n3)/n3
 wave = 402.8*np.sin(np.radians(angle))
+with (root/'tables/calibration.tex').open('w') as table:
+    rows = [f'{a:.1f} & {w:.2f} & {v:.2f}' for a,w,v in zip(angle,wave,percent)]
+    for row in zip(*np.split(np.array(rows), 3)):
+        print(' & '.join(row) + r'\\', file=table)
 print('T (%), sigma, difference and sigma',t,s,diff,sd)
 print('Interpolated angle',np.interp(t[1],percent[::-1],angle[::-1]))
 for start,end in [(0,21),(0,11)]:
@@ -32,6 +36,9 @@ for start,end in [(0,21),(0,11)]:
     shift = -diff/m
     print(end,m,b,x,shift,sd/abs(m),100*(shift/2.426-1))
     if end==21:
+        with (root/'tables/scattering.tex').open('w') as table:
+            for position, transmission, wavelength in zip(('Before', 'After'), t, x):
+                print(rf'{position} & {transmission:.2f} & {wavelength:.2f}\\', file=table)
         fig,ax=plt.subplots(figsize=(5.4,2.65),layout='constrained')
         ax.plot(wave,percent,'o',ms=4,color='#17384c',label='Measured')
         ax.plot(wave,m*wave+b,color='#16766e',label='Linear fit')
